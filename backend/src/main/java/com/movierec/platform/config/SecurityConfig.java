@@ -98,7 +98,7 @@ public class SecurityConfig {
         }
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
-        configuration.setExposedHeaders(List.of("X-Degraded-Mode", "Location"));
+        configuration.setExposedHeaders(List.of("X-Degraded-Mode", "X-Degraded-Message", "Location"));
         configuration.setAllowCredentials(false);
         configuration.setMaxAge(3600L);
 

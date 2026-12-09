@@ -1,0 +1,242 @@
+[
+  {
+    "id": 525,
+    "name": "Кристофер Нолан",
+    "photo": "/xuAIuYSmsUzKlUMBFGVZaWsY3Z5.jpg",
+    "biography": "Британский и американский кинорежиссёр, сценарист и продюсер. Известен интеллектуальными блокбастерами и нелинейным повествованием.",
+    "birthday": "1970-07-30",
+    "knownForDepartment": "Directing"
+  },
+  {
+    "id": 10297,
+    "name": "Мэттью Макконахи",
+    "photo": "/eSJWs0h65iEL1zF1kK78tUu9Wk5.jpg",
+    "biography": "Американский актёр, обладатель премии «Оскар». Прославился ролями в «Интерстелларе», «Далласском клубе покупателей» и сериале «Настоящий детектив».",
+    "birthday": "1969-11-04",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 1813,
+    "name": "Энн Хэтэуэй",
+    "photo": "/tLsplVU6TJ0GpaWvJSLjjZqRzuh.jpg",
+    "biography": "Американская актриса, обладательница премии «Оскар». Снималась в «Интерстелларе», «Отверженных» и «Дьявол носит Prada».",
+    "birthday": "1982-11-12",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 6193,
+    "name": "Леонардо ДиКаприо",
+    "photo": "/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+    "biography": "Американский актёр и продюсер, обладатель премии «Оскар». Один из самых кассовых актёров в истории кино.",
+    "birthday": "1974-11-11",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 947,
+    "name": "Ханс Циммер",
+    "photo": "/tpQnDeHY15szIXvXP264lYPoLtB.jpg",
+    "biography": "Немецкий композитор, автор музыки к «Интерстеллару», «Началу», «Дюне» и «Королю Льву».",
+    "birthday": "1957-09-12",
+    "knownForDepartment": "Sound"
+  },
+  {
+    "id": 137427,
+    "name": "Дени Вильнёв",
+    "photo": "/a9KVl0g2b7l5J0d8K3s6m4W0n1Q.jpg",
+    "biography": "Канадский кинорежиссёр и сценарист, известный фильмами «Прибытие», «Бегущий по лезвию 2049» и «Дюна».",
+    "birthday": "1967-10-03",
+    "knownForDepartment": "Directing"
+  },
+  {
+    "id": 10865,
+    "name": "Питер Джексон",
+    "photo": "/b7l5J0d8K3s6m4W0n1Qa9KVl0g2.jpg",
+    "biography": "Новозеландский кинорежиссёр, сценарист и продюсер, создатель трилогий «Властелин колец» и «Хоббит».",
+    "birthday": "1961-10-31",
+    "knownForDepartment": "Directing"
+  },
+  {
+    "id": 138,
+    "name": "Квентин Тарантино",
+    "photo": "/c3s6m4W0n1Qa9KVl0g2b7l5J0d8.jpg",
+    "biography": "Американский кинорежиссёр, сценарист и актёр, автор «Криминального чтива», «Убить Билла» и «Однажды в Голливуде».",
+    "birthday": "1963-03-27",
+    "knownForDepartment": "Directing"
+  },
+  {
+    "id": 7467,
+    "name": "Дэвид Финчер",
+    "photo": "/d8K3s6m4W0n1Qa9KVl0g2b7l5J0.jpg",
+    "biography": "Американский кинорежиссёр, известный триллерами «Семь», «Бойцовский клуб» и «Социальная сеть».",
+    "birthday": "1962-08-28",
+    "knownForDepartment": "Directing"
+  },
+  {
+    "id": 1776,
+    "name": "Фрэнсис Форд Коппола",
+    "photo": "/e6m4W0n1Qa9KVl0g2b7l5J0d8K3.jpg",
+    "biography": "Американский кинорежиссёр, сценарист и продюсер, автор «Крёстного отца» и «Апокалипсиса сегодня».",
+    "birthday": "1939-04-07",
+    "knownForDepartment": "Directing"
+  },
+  {
+    "id": 3894,
+    "name": "Кристиан Бейл",
+    "photo": "/f4W0n1Qa9KVl0g2b7l5J0d8K3s6.jpg",
+    "biography": "Британский актёр, известный ролью Бэтмена в трилогии Кристофера Нолана и фильмом «Машинист».",
+    "birthday": "1974-01-30",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 2524,
+    "name": "Том Харди",
+    "photo": "/g2b7l5J0d8K3s6m4W0n1Qa9KVl0.jpg",
+    "biography": "Британский актёр, известный ролями в «Тёмном рыцаре: Возрождение легенды», «Дюнкерке» и «Безумном Максе».",
+    "birthday": "1977-09-15",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 2037,
+    "name": "Киллиан Мёрфи",
+    "photo": "/h5J0d8K3s6m4W0n1Qa9KVl0g2b7.jpg",
+    "biography": "Ирландский актёр, обладатель премии «Оскар», исполнитель роли Томаса Шелби в «Острых козырьках» и Оппенгеймера.",
+    "birthday": "1976-05-25",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 6384,
+    "name": "Киану Ривз",
+    "photo": "/i0d8K3s6m4W0n1Qa9KVl0g2b7l5.jpg",
+    "biography": "Канадский актёр, известный ролью Нео в трилогии «Матрица» и Джона Уика.",
+    "birthday": "1964-09-02",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 2975,
+    "name": "Лоуренс Фишбёрн",
+    "photo": "/j8K3s6m4W0n1Qa9KVl0g2b7l5J0.jpg",
+    "biography": "Американский актёр, известный ролями в «Матрице», «Апокалипсисе сегодня» и «Что гложет Гилберта Грейпа».",
+    "birthday": "1961-07-30",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 530,
+    "name": "Кэрри-Энн Мосс",
+    "photo": "/k3s6m4W0n1Qa9KVl0g2b7l5J0d8.jpg",
+    "biography": "Канадская актриса, известная ролью Тринити в трилогии «Матрица».",
+    "birthday": "1967-08-21",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 109,
+    "name": "Элайджа Вуд",
+    "photo": "/l6m4W0n1Qa9KVl0g2b7l5J0d8K3.jpg",
+    "biography": "Американский актёр, известный ролью Фродо Бэггинса в трилогии «Властелин колец».",
+    "birthday": "1981-01-28",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 1327,
+    "name": "Иэн Маккеллен",
+    "photo": "/m4W0n1Qa9KVl0g2b7l5J0d8K3s6.jpg",
+    "biography": "Британский актёр, обладатель премии «Оскар», известный ролью Гэндальфа.",
+    "birthday": "1939-05-25",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 110,
+    "name": "Вигго Мортенсен",
+    "photo": "/n1Qa9KVl0g2b7l5J0d8K3s6m4W.jpg",
+    "biography": "Датско-американский актёр, известный ролью Арагорна в «Властелине колец».",
+    "birthday": "1958-10-20",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 1190668,
+    "name": "Тимоти Шаламе",
+    "photo": "/o9KVl0g2b7l5J0d8K3s6m4W0n1Q.jpg",
+    "biography": "Американский актёр, известный ролями в «Дюне», «Назови меня своим именем» и «Вонке».",
+    "birthday": "1995-12-27",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 505710,
+    "name": "Зендея",
+    "photo": "/p0g2b7l5J0d8K3s6m4W0n1Qa9KV.jpg",
+    "biography": "Американская актриса и певица, известная ролями в «Дюне», «Эйфории» и «Человеке-пауке».",
+    "birthday": "1996-09-01",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 1158,
+    "name": "Аль Пачино",
+    "photo": "/q2b7l5J0d8K3s6m4W0n1Qa9KVl0g.jpg",
+    "biography": "Американский актёр, обладатель премии «Оскар», известный ролью Майкла Корлеоне.",
+    "birthday": "1940-04-25",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 380,
+    "name": "Роберт Де Ниро",
+    "photo": "/r7l5J0d8K3s6m4W0n1Qa9KVl0g2b.jpg",
+    "biography": "Американский актёр и продюсер, обладатель премии «Оскар», известный фильмами «Таксист» и «Славные парни».",
+    "birthday": "1943-08-17",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 31,
+    "name": "Том Хэнкс",
+    "photo": "/s5J0d8K3s6m4W0n1Qa9KVl0g2b7l.jpg",
+    "biography": "Американский актёр, обладатель премии «Оскар», известный ролями в «Форресте Гампе» и «Зелёной миле».",
+    "birthday": "1956-07-09",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 287,
+    "name": "Брэд Питт",
+    "photo": "/t8K3s6m4W0n1Qa9KVl0g2b7l5J0d.jpg",
+    "biography": "Американский актёр и продюсер, обладатель премии «Оскар», известный ролями в «Бойцовском клубе» и «Однажды в Голливуде».",
+    "birthday": "1963-12-18",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 934,
+    "name": "Рассел Кроу",
+    "photo": "/u0n1Qa9KVl0g2b7l5J0d8K3s6m4.jpg",
+    "biography": "Новозеландский актёр, обладатель премии «Оскар», известный ролью Максимуса в «Гладиаторе».",
+    "birthday": "1964-04-07",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 73457,
+    "name": "Хоакин Феникс",
+    "photo": "/v6m4W0n1Qa9KVl0g2b7l5J0d8K3s.jpg",
+    "biography": "Американский актёр, обладатель премии «Оскар», известный ролью Джокера в фильме «Джокер».",
+    "birthday": "1974-10-28",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 8691,
+    "name": "Зои Салдана",
+    "photo": "/w1Qa9KVl0g2b7l5J0d8K3s6m4W0n.jpg",
+    "biography": "Американская актриса, известная ролями в «Аватаре», «Мстителях» и «Гамильтоне».",
+    "birthday": "1978-06-19",
+    "knownForDepartment": "Acting"
+  },
+  {
+    "id": 2710,
+    "name": "Джеймс Кэмерон",
+    "photo": "/x9KVl0g2b7l5J0d8K3s6m4W0n1Qa.jpg",
+    "biography": "Канадский кинорежиссёр, сценарист и продюсер, автор «Титаника» и «Аватара».",
+    "birthday": "1954-08-16",
+    "knownForDepartment": "Directing"
+  },
+  {
+    "id": 204,
+    "name": "Кейт Уинслет",
+    "photo": "/y2b7l5J0d8K3s6m4W0n1Qa9KVl0g.jpg",
+    "biography": "Британская актриса, обладательница премии «Оскар», известная ролью Розы в «Титанике».",
+    "birthday": "1975-10-05",
+    "knownForDepartment": "Acting"
+  }
+]

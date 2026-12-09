@@ -209,7 +209,8 @@ class AuthIntegrationTest extends AbstractPostgresIntegrationTest {
     @DisplayName("Public catalog reads and health checks do not require authentication")
     void publicEndpointsRemainAccessible() throws Exception {
         mockMvc.perform(get("/api/v1/movies/550"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.title").value("Бойцовский клуб"));
 
         mockMvc.perform(get("/actuator/health"))
                 .andExpect(status().isOk())

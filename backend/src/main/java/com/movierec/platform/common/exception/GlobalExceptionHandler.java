@@ -3,6 +3,9 @@ package com.movierec.platform.common.exception;
 import com.movierec.platform.auth.exception.EmailAlreadyExistsException;
 import com.movierec.platform.auth.exception.InvalidCredentialsException;
 import com.movierec.platform.auth.exception.PasswordTooLongException;
+import com.movierec.platform.catalog.exception.CollectionNotFoundException;
+import com.movierec.platform.catalog.exception.MovieNotFoundException;
+import com.movierec.platform.catalog.exception.PersonNotFoundException;
 import com.movierec.platform.common.api.ApiError;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
@@ -13,8 +16,10 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.LinkedHashMap;
@@ -70,6 +75,13 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(body);
     }
 
+    @ExceptionHandler({MethodArgumentTypeMismatchException.class, MissingServletRequestParameterException.class})
+    public ResponseEntity<ApiError> handleBadRequestParameter(Exception ex, HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.BAD_REQUEST, "INVALID_PARAMETER",
+                "Некорректный или отсутствующий параметр запроса", request.getRequestURI());
+        return ResponseEntity.badRequest().body(body);
+    }
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiError> handleMalformedBody(HttpMessageNotReadableException ex,
                                                         HttpServletRequest request) {
@@ -84,6 +96,29 @@ public class GlobalExceptionHandler {
         ApiError body = ApiError.of(HttpStatus.METHOD_NOT_ALLOWED, "METHOD_NOT_ALLOWED",
                 "HTTP-метод не поддерживается", request.getRequestURI());
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).body(body);
+    }
+
+    @ExceptionHandler(MovieNotFoundException.class)
+    public ResponseEntity<ApiError> handleMovieNotFound(MovieNotFoundException ex, HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.NOT_FOUND, "MOVIE_NOT_FOUND", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    @ExceptionHandler(CollectionNotFoundException.class)
+    public ResponseEntity<ApiError> handleCollectionNotFound(CollectionNotFoundException ex,
+                                                             HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.NOT_FOUND, "COLLECTION_NOT_FOUND", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    @ExceptionHandler(PersonNotFoundException.class)
+    public ResponseEntity<ApiError> handlePersonNotFound(PersonNotFoundException ex,
+                                                         HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.NOT_FOUND, "PERSON_NOT_FOUND", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
     }
 
     @ExceptionHandler(NoResourceFoundException.class)

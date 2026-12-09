@@ -36,7 +36,7 @@ spring:
   cache:
     type: caffeine
     caffeine:
-      spec: maximumSize=1000,expireAfterWrite=1h
+      spec: maximumSize=2000,expireAfterWrite=1h
 
   jackson:
     default-property-inclusion: non_null
@@ -69,6 +69,75 @@ app:
     refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:*}
+  tmdb:
+    base-url: ${TMDB_BASE_URL:https://api.themoviedb.org/3}
+    api-key: ${TMDB_API_KEY:}
+    language: ru-RU
+    image-base-url: https://image.tmdb.org/t/p/
+    connect-timeout-ms: 3000
+    read-timeout-ms: 5000
+  kinopoisk:
+    base-url: ${KP_BASE_URL:https://kinopoiskapiunofficial.tech}
+    api-key: ${KP_API_KEY:}
+    connect-timeout-ms: 3000
+    read-timeout-ms: 5000
+  quota:
+    daily-limit: ${KP_DAILY_LIMIT:500}
+    online-limit: ${KP_ONLINE_LIMIT:450}
+  catalog:
+    seed-enabled: ${CATALOG_SEED_ENABLED:true}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      tmdb:
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        slow-call-duration-threshold: 2500ms
+        slow-call-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 5
+        sliding-window-type: COUNT_BASED
+        register-health-indicator: true
+      kinopoisk:
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        slow-call-duration-threshold: 2500ms
+        slow-call-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 5
+        sliding-window-type: COUNT_BASED
+        register-health-indicator: true
+  ratelimiter:
+    instances:
+      tmdb:
+        limit-for-period: 40
+        limit-refresh-period: 1s
+        timeout-duration: 0ms
+      kinopoisk:
+        limit-for-period: 5
+        limit-refresh-period: 1s
+        timeout-duration: 0ms
+  retry:
+    instances:
+      tmdb:
+        max-attempts: 3
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - com.movierec.platform.integration.ExternalApiServerException
+      kinopoisk:
+        max-attempts: 3
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - com.movierec.platform.integration.ExternalApiServerException
 
 logging:
   level:

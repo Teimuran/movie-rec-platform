@@ -14,7 +14,11 @@ import org.testcontainers.containers.PostgreSQLContainer;
  * context across test classes, so the database must outlive individual classes.
  * Testcontainers' Ryuk reaper removes it when the JVM exits.</p>
  */
-@SpringBootTest
+@SpringBootTest(properties = {
+        "app.tmdb.api-key=",
+        "app.kinopoisk.api-key=",
+        "app.catalog.seed-enabled=true"
+})
 @AutoConfigureMockMvc
 public abstract class AbstractPostgresIntegrationTest {
 

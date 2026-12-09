@@ -31,7 +31,8 @@ public class CacheConfig {
                 GENRES, TOP_MOVIES, PERSONS, PERSON_MOVIES, COLLECTIONS, MOVIE_IMAGES, SEARCH_RESULTS);
         cacheManager.setCaffeine(Caffeine.newBuilder()
                 .maximumSize(2000)
-                .expireAfterWrite(Duration.ofHours(1)));
+                .expireAfterWrite(Duration.ofHours(1))
+                .recordStats());
         return cacheManager;
     }
 }

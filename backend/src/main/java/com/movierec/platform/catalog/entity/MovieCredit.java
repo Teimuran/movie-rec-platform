@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 1-to-1 vertical split of {{@code cached_movies}}. Full cast and crew payloads
+ * 1-to-1 vertical split of {@code cached_movies}. Full cast and crew payloads
  * are JSONB columns eligible for PostgreSQL TOAST compression.
  */
 @Entity

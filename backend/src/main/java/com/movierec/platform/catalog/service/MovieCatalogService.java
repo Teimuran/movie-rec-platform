@@ -65,9 +65,12 @@ public class MovieCatalogService {
         if (tmdbClient.isConfigured()) {
             try {
                 List<CachedMovie> external = tmdbClient.searchMovies(normalized, page + 1);
-                external.forEach(movie -> merged.putIfAbsent(movie.getId(), mapper.toSummary(movie)));
+                // External results are primary; local L2 fills gaps without duplicates.
+                LinkedHashMap<Long, MovieSummaryDto> combined = new LinkedHashMap<>();
+                external.forEach(movie -> combined.put(movie.getId(), mapper.toSummary(movie)));
+                merged.forEach(combined::putIfAbsent);
 
-                PagedResponse<MovieSummaryDto> response = pageResponse(merged, localPage, page, size);
+                PagedResponse<MovieSummaryDto> response = pageResponse(combined, localPage, page, size);
                 ServiceResult<PagedResponse<MovieSummaryDto>> result = ServiceResult.ok(response);
                 l1Cache.put(CacheConfig.SEARCH_RESULTS, cacheKey, result);
                 return result;

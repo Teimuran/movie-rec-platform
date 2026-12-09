@@ -100,7 +100,10 @@ public class KinopoiskClient {
         ensureAvailable();
         try {
             KinopoiskDtos.StaffResponse response = restClient.get()
-                    .uri("/api/v2.1/staff")
+                    .uri(uriBuilder -> uriBuilder
+                            .path("/api/v2.1/staff")
+                            .queryParam("filmId", kinopoiskId)
+                            .build())
                     .header("X-API-KEY", properties.apiKey())
                     .retrieve()
                     .body(KinopoiskDtos.StaffResponse.class);

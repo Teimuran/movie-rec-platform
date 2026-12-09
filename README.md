@@ -70,7 +70,12 @@ SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5433/movie_rec mvn spring-boot
 | `JWT_REFRESH_EXPIRATION_MS` | Время жизни refresh-токена | `604800000` |
 | `CORS_ALLOWED_ORIGINS` | Разрешённые origin через запятую | `*` |
 | `TMDB_API_KEY` | Ключ TMDB API v3 (основной источник) | не задан |
+| `TMDB_BASE_URL` | Базовый URL TMDB API | `https://api.themoviedb.org/3` |
 | `KP_API_KEY` | Ключ Kinopoisk Unofficial API (резерв) | не задан |
+| `KP_BASE_URL` | Базовый URL Kinopoisk API | `https://kinopoiskapiunofficial.tech` |
+| `KP_DAILY_LIMIT` | Общий дневной лимит Kinopoisk | `500` |
+| `KP_ONLINE_LIMIT` | Лимит онлайн-запросов Kinopoisk | `450` |
+| `CATALOG_SEED_ENABLED` | Заполнять пустой каталог русским сидом | `true` |
 
 Секрет JWT можно сгенерировать командой `openssl rand -base64 48`. Значение по
 умолчанию предназначено только для локальной разработки и должно быть заменено
@@ -124,22 +129,59 @@ curl http://localhost:8080/api/v1/rooms \
 JWT-фильтром и предназначен для отдельного эндпоинта обновления в следующих
 этапах.
 
-### Каталог (этап 2)
+### Каталог, подборки и персоны
 
-Каталог, коллекции и персоны будут доступны по адресам:
+Все эндпоинты каталога доступны без JWT. Нумерация страниц начинается с `0`.
 
-- `GET /api/v1/movies/search?query=...`
-- `GET /api/v1/movies/top?limit=...`
-- `GET /api/v1/movies/{id}`
-- `GET /api/v1/movies/{id}/credits`
-- `GET /api/v1/movies/{id}/images`
-- `GET /api/v1/collections/{id}`
-- `GET /api/v1/persons/{id}`
-- `GET /api/v1/persons/{id}/movies`
+| Метод и путь | Назначение |
+|---|---|
+| `GET /api/v1/movies/search?query=...&page=0&size=20` | Поиск: L1/L2, TMDB, локальный русский FTS |
+| `GET /api/v1/movies/top?limit=20` | Фильмы с наибольшим рейтингом (L1) |
+| `GET /api/v1/movies/{id}` | Карточка фильма с постером, жанрами и актёрами |
+| `GET /api/v1/movies/{id}/credits` | Полный актёрский состав и категоризированная съёмочная группа |
+| `GET /api/v1/movies/{id}/images` | Кадры в размерах `w780` и `original` |
+| `GET /api/v1/collections/{id}` | Франшиза/подборка, фильмы по году выпуска |
+| `GET /api/v1/persons/{id}` | Профиль персоны и топ-фильмы |
+| `GET /api/v1/persons/{id}/movies` | Полная фильмография; для JWT-пользователя — со статусами |
 
-При недоступности внешних API ответы формируются из локального каталога
-PostgreSQL, а заголовок `X-Degraded-Mode: true` сообщает клиенту об ограниченном
-режиме.
+Примеры:
+
+```bash
+curl 'http://localhost:8080/api/v1/movies/search?query=Интерстеллар&page=0&size=10'
+curl 'http://localhost:8080/api/v1/movies/top?limit=5'
+curl 'http://localhost:8080/api/v1/movies/157336'
+curl 'http://localhost:8080/api/v1/movies/157336/credits'
+curl 'http://localhost:8080/api/v1/movies/157336/images'
+curl 'http://localhost:8080/api/v1/collections/119'
+curl 'http://localhost:8080/api/v1/persons/525'
+curl 'http://localhost:8080/api/v1/persons/525/movies'
+```
+
+Для персонализированной фильмографии передайте access-токен:
+
+```bash
+curl 'http://localhost:8080/api/v1/persons/525/movies' \
+  -H "Authorization: Bearer <accessToken>"
+```
+
+#### Кэширование и деградация
+
+- **L1**: Caffeine, TTL 1 час, до 2000 записей на кэш (`searchResults`,
+  `topMovies`, `persons`, `personMovies`, `collections`, `movieImages`, `genres`).
+- **L2**: PostgreSQL (`cached_movies`, `movie_credits`) с русским GIN FTS.
+- **Каталог**: при первом запуске с пустой БД загружается русскоязычный сид из
+  30 фильмов, 30 кредитов и профилей персон. Все восемь эндпоинтов работают без
+  ключей внешних API.
+- **TMDB**: основной провайдер с `language=ru-RU`, ограничением 40 req/s,
+  повторами 200/400/800 мс и Circuit Breaker.
+- **Kinopoisk**: резервный провайдер с дневной квотой 500 запросов (450 онлайн +
+  50 резерв).
+- При недоступности провайдера, отсутствии ключа или исчерпании квоты ответ
+  формируется из локального каталога и содержит заголовки:
+  - `X-Degraded-Mode: true`;
+  - `X-Degraded-Message` — URL-encoded русское пояснение.
+
+CORS открывает оба заголовка браузерному клиенту.
 
 ## Безопасность
 

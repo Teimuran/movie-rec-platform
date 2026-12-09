@@ -31,7 +31,7 @@ public class GlobalExceptionHandler {
         ex.getBindingResult().getFieldErrors().forEach(error ->
                 fieldErrors.merge(error.getField(), error.getDefaultMessage(), (first, ignored) -> first));
 
-        ApiError body = ApiError.validation("Validation failed", request.getRequestURI(), fieldErrors);
+        ApiError body = ApiError.validation("Ошибка валидации", request.getRequestURI(), fieldErrors);
         return ResponseEntity.badRequest().body(body);
     }
 
@@ -42,7 +42,7 @@ public class GlobalExceptionHandler {
         ex.getConstraintViolations().forEach(violation ->
                 fieldErrors.put(violation.getPropertyPath().toString(), violation.getMessage()));
 
-        ApiError body = ApiError.validation("Validation failed", request.getRequestURI(), fieldErrors);
+        ApiError body = ApiError.validation("Ошибка валидации", request.getRequestURI(), fieldErrors);
         return ResponseEntity.badRequest().body(body);
     }
 
@@ -50,7 +50,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handlePasswordTooLong(PasswordTooLongException ex,
                                                           HttpServletRequest request) {
         Map<String, String> fieldErrors = Map.of("password", ex.getMessage());
-        ApiError body = ApiError.validation("Validation failed", request.getRequestURI(), fieldErrors);
+        ApiError body = ApiError.validation("Ошибка валидации", request.getRequestURI(), fieldErrors);
         return ResponseEntity.badRequest().body(body);
     }
 
@@ -74,7 +74,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleMalformedBody(HttpMessageNotReadableException ex,
                                                         HttpServletRequest request) {
         ApiError body = ApiError.of(HttpStatus.BAD_REQUEST, "MALFORMED_REQUEST",
-                "Request body is missing or malformed", request.getRequestURI());
+                "Тело запроса отсутствует или имеет неверный формат", request.getRequestURI());
         return ResponseEntity.badRequest().body(body);
     }
 
@@ -82,21 +82,21 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleMethodNotSupported(HttpRequestMethodNotSupportedException ex,
                                                              HttpServletRequest request) {
         ApiError body = ApiError.of(HttpStatus.METHOD_NOT_ALLOWED, "METHOD_NOT_ALLOWED",
-                ex.getMessage(), request.getRequestURI());
+                "HTTP-метод не поддерживается", request.getRequestURI());
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).body(body);
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ApiError> handleNotFound(NoResourceFoundException ex, HttpServletRequest request) {
         ApiError body = ApiError.of(HttpStatus.NOT_FOUND, "RESOURCE_NOT_FOUND",
-                "The requested resource was not found", request.getRequestURI());
+                "Запрошенный ресурс не найден", request.getRequestURI());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
     }
 
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ApiError> handleAccessDenied(AccessDeniedException ex, HttpServletRequest request) {
         ApiError body = ApiError.of(HttpStatus.FORBIDDEN, "FORBIDDEN",
-                "You do not have permission to access this resource", request.getRequestURI());
+                "Недостаточно прав для доступа к ресурсу", request.getRequestURI());
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(body);
     }
 
@@ -104,7 +104,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleUnexpected(Exception ex, HttpServletRequest request) {
         log.error("Unhandled exception while processing {} {}", request.getMethod(), request.getRequestURI(), ex);
         ApiError body = ApiError.of(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR",
-                "An unexpected error occurred", request.getRequestURI());
+                "Произошла непредвиденная ошибка", request.getRequestURI());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
     }
 }

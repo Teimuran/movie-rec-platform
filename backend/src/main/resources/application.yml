@@ -5,7 +5,7 @@ spring:
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/movie_rec}
     username: ${SPRING_DATASOURCE_USERNAME:movie_rec}
-    password: ${SPRING_DATASOURCE_PASSWORD:movie_rec}
+    password: ${SPRING_DATASOURCE_PASSWORD:change-me-in-production}
     driver-class-name: org.postgresql.Driver
     hikari:
       pool-name: MovieRecHikariPool

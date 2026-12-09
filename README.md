@@ -1,2 +1,187 @@
-# movie-rec-platform
-Репозиторий для выполнения проекта в рамках предмета КПО на 3 курсе ВШПИ СПбПУ
+# Платформа совместного выбора фильмов
+
+Сервис для совместного подбора фильмов, личного трекинга просмотра и получения
+персональных рекомендаций. Проект рассчитан на сетевой хостинг за обратным
+прокси Nginx, использует полностью stateless-бэкенд и архитектуру
+**Zero-Proxy Media**.
+
+## Структура репозитория
+
+```
+backend/    Spring Boot 3 / Java 21, REST API (Maven)
+frontend/   React + TypeScript + Vite SPA (заготовка, этап 2+)
+deploy/     Конфигурация Docker/Nginx для сетевого развёртывания
+docker-compose.yml   PostgreSQL 16 в сети movie-net
+.env.example         Шаблон переменных окружения
+```
+
+## Требования
+
+- Java 21
+- Maven 3.9+
+- Docker и Docker Compose (для PostgreSQL и интеграционных тестов)
+
+## Быстрый запуск
+
+```bash
+cp .env.example .env          # при необходимости измените пароли и JWT_SECRET
+docker compose up -d postgres
+
+cd backend
+mvn spring-boot:run
+```
+
+API доступен по адресу `http://localhost:8080`. Flyway создаёт схему при первом
+запуске, Hibernate работает в режиме `validate` и не изменяет структуру БД.
+
+По умолчанию локальный бэкенд подключается к
+`jdbc:postgresql://localhost:5432/movie_rec` с пользователем `movie_rec` и
+паролем `change-me-in-production`, что совпадает с настройками Docker Compose.
+Если вы изменили значения в `.env`, экспортируйте
+`SPRING_DATASOURCE_USERNAME` / `SPRING_DATASOURCE_PASSWORD` (или полный
+`SPRING_DATASOURCE_URL`) перед запуском Maven. Переменная `SPRING_DATASOURCE_URL`
+в `.env.example` указывает на хост `postgres` внутри Docker-сети и предназначена
+для контейнеризованного бэкенда.
+
+### Если порт 5432 уже занят
+
+На некоторых машинах локальный PostgreSQL уже слушает `5432`. Опубликуйте
+контейнер на другом порту и укажите его бэкенду:
+
+```bash
+POSTGRES_PORT=5433 docker compose up -d postgres
+cd backend
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5433/movie_rec mvn spring-boot:run
+```
+
+## Переменные окружения
+
+| Переменная | Назначение | Значение по умолчанию |
+|---|---|---|
+| `POSTGRES_DB` | Имя базы данных | `movie_rec` |
+| `POSTGRES_USER` | Пользователь PostgreSQL | `movie_rec` |
+| `POSTGRES_PASSWORD` | Пароль PostgreSQL | `change-me-in-production` |
+| `POSTGRES_PORT` | Публикуемый порт PostgreSQL | `5432` |
+| `SPRING_DATASOURCE_URL` | JDBC-URL для бэкенда | `jdbc:postgresql://localhost:5432/movie_rec` |
+| `SPRING_DATASOURCE_USERNAME` | Пользователь БД для бэкенда | `movie_rec` |
+| `SPRING_DATASOURCE_PASSWORD` | Пароль БД для бэкенда | `change-me-in-production` |
+| `JWT_SECRET` | Base64-секрет HMAC, не менее 256 бит | локальный dev-секрет |
+| `JWT_ACCESS_EXPIRATION_MS` | Время жизни access-токена | `900000` |
+| `JWT_REFRESH_EXPIRATION_MS` | Время жизни refresh-токена | `604800000` |
+| `CORS_ALLOWED_ORIGINS` | Разрешённые origin через запятую | `*` |
+| `TMDB_API_KEY` | Ключ TMDB API v3 (основной источник) | не задан |
+| `KP_API_KEY` | Ключ Kinopoisk Unofficial API (резерв) | не задан |
+
+Секрет JWT можно сгенерировать командой `openssl rand -base64 48`. Значение по
+умолчанию предназначено только для локальной разработки и должно быть заменено
+во всех развёрнутых окружениях.
+
+## Реализованные эндпоинты
+
+### Аутентификация
+
+```bash
+curl -i -X POST http://localhost:8080/api/v1/auth/register \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"user@example.com","password":"password123","nickname":"Алиса"}'
+```
+
+`201 Created` возвращает пользователя и пару токенов:
+
+```json
+{
+  "accessToken": "<jwt>",
+  "refreshToken": "<jwt>",
+  "user": {
+    "id": "0f6f...",
+    "email": "user@example.com",
+    "nickname": "Алиса",
+    "role": "ROLE_USER"
+  }
+}
+```
+
+- `400 Bad Request` — ошибка валидации (`code: VALIDATION_ERROR`, `fieldErrors`)
+- `409 Conflict` — email уже зарегистрирован (`code: EMAIL_ALREADY_EXISTS`)
+
+```bash
+curl -i -X POST http://localhost:8080/api/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"user@example.com","password":"password123"}'
+```
+
+`200 OK` возвращает ту же пару токенов; неверные учётные данные дают `401` с
+кодом `INVALID_CREDENTIALS`.
+
+### Защищённые запросы
+
+```bash
+curl http://localhost:8080/api/v1/rooms \
+  -H "Authorization: Bearer <accessToken>"
+```
+
+Только **access**-токен аутентифицирует запросы. Refresh-токен отклоняется
+JWT-фильтром и предназначен для отдельного эндпоинта обновления в следующих
+этапах.
+
+### Каталог (этап 2)
+
+Каталог, коллекции и персоны будут доступны по адресам:
+
+- `GET /api/v1/movies/search?query=...`
+- `GET /api/v1/movies/top?limit=...`
+- `GET /api/v1/movies/{id}`
+- `GET /api/v1/movies/{id}/credits`
+- `GET /api/v1/movies/{id}/images`
+- `GET /api/v1/collections/{id}`
+- `GET /api/v1/persons/{id}`
+- `GET /api/v1/persons/{id}/movies`
+
+При недоступности внешних API ответы формируются из локального каталога
+PostgreSQL, а заголовок `X-Degraded-Mode: true` сообщает клиенту об ограниченном
+режиме.
+
+## Безопасность
+
+- Полностью stateless: `SessionCreationPolicy.STATELESS`, без HTTP-сессий и CSRF.
+- Пароли хранятся только в виде BCrypt-хэшей (cost 12) и никогда не сериализуются.
+- JWT подписываются HMAC-SHA256 секретом не короче 256 бит.
+- Публичные маршруты: `/api/v1/auth/**`, `/actuator/health` и `GET`-запросы
+  `/api/v1/movies/**`, `/api/v1/collections/**`, `/api/v1/persons/**`.
+- Защищённые маршруты: `/api/v1/users/**`, `/api/v1/rooms/**` и
+  `GET /api/v1/movies/recommendations`.
+- Ошибки безопасности и валидации возвращаются в едином JSON-формате.
+- Все сообщения API, предназначенные пользователю, написаны на русском языке.
+
+## Схема базы данных
+
+| Миграция | Содержимое |
+|---|---|
+| `V1` | `users` с JSONB-жанрами для онбординга |
+| `V2` | компактная `cached_movies`, 1-to-1 `movie_credits`, триггер русского FTS + GIN-индекс |
+| `V3` | `user_movie_interactions` (уникальность пара пользователь/фильм) и `movie_reviews` |
+| `V4` | комнаты, участники, колоды, помесячно секционированная `session_votes`, совпадения |
+
+`session_votes` секционирована по диапазону дат: текущий месяц и следующие три
+месяца, плюс резервная секция `session_votes_default`. Это позволяет удалять
+устаревшие данные мгновенным `DROP TABLE` и поддерживать 90-дневное хранение.
+
+## Тесты
+
+```bash
+cd backend
+mvn test
+```
+
+Набор включает модульные тесты (JWT, сервис аутентификации, квоты, клиенты) и
+интеграционные тесты на реальном `postgres:16-alpine` через Testcontainers:
+миграции Flyway, русский GIN FTS, секционирование, все эндпоинты каталога и
+деградированный режим. Для интеграционных тестов Docker должен быть запущен.
+
+## Архитектура Zero-Proxy Media
+
+Бэкенд никогда не хранит и не передаёт бинарные изображения или видео. В БД
+сохраняются только относительные пути TMDB и 11-символьный идентификатор
+YouTube-трейлера. Клиент самостоятельно формирует ссылки на CDN TMDB
+(`w500` — постеры, `w780`/`original` — кадры, `w185`/`h632`/`w300` — профили) и
+встраивает трейлер через `https://www.youtube.com/embed/{id}`.

@@ -3,6 +3,6 @@ package com.movierec.platform.auth.exception;
 public class InvalidCredentialsException extends RuntimeException {
 
     public InvalidCredentialsException() {
-        super("Invalid email or password");
+        super("Неверный email или пароль");
     }
 }

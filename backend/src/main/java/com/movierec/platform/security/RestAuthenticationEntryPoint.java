@@ -32,7 +32,7 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
         objectMapper.writeValue(response.getOutputStream(), ApiError.of(
                 HttpStatus.UNAUTHORIZED,
                 "UNAUTHORIZED",
-                "Authentication is required to access this resource",
+                "Требуется аутентификация для доступа к ресурсу",
                 request.getRequestURI()));
     }
 }

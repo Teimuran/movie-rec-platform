@@ -5,17 +5,17 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record RegisterRequest(
-        @NotBlank(message = "Email is required")
-        @Email(message = "Email must be valid")
-        @Size(max = 255, message = "Email must not exceed 255 characters")
+        @NotBlank(message = "Email обязателен для заполнения")
+        @Email(message = "Некорректный email")
+        @Size(max = 255, message = "Email не должен превышать 255 символов")
         String email,
 
-        @NotBlank(message = "Password is required")
-        @Size(min = 8, max = 72, message = "Password must be between 8 and 72 characters")
+        @NotBlank(message = "Пароль обязателен для заполнения")
+        @Size(min = 8, max = 72, message = "Пароль должен содержать от 8 до 72 символов")
         String password,
 
-        @NotBlank(message = "Nickname is required")
-        @Size(max = 100, message = "Nickname must not exceed 100 characters")
+        @NotBlank(message = "Никнейм обязателен для заполнения")
+        @Size(max = 100, message = "Никнейм не должен превышать 100 символов")
         String nickname
 ) {
 }

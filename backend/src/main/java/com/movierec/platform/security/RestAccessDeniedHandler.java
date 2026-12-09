@@ -32,7 +32,7 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
         objectMapper.writeValue(response.getOutputStream(), ApiError.of(
                 HttpStatus.FORBIDDEN,
                 "FORBIDDEN",
-                "You do not have permission to access this resource",
+                "Недостаточно прав для доступа к ресурсу",
                 request.getRequestURI()));
     }
 }

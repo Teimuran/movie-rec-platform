@@ -1,22 +1,33 @@
-# Frontend — React + TypeScript + Vite SPA
+# Frontend — React + TypeScript + Vite
 
-This directory is reserved for the client application (Stage 2+).
+Каталог зарезервирован для клиентского приложения (этап 2+).
 
-## Planned stack
+## Планируемый стек
 
-- **React 18+** with **TypeScript**
-- **Vite** for development and production builds
-- **Tailwind CSS** for styling
-- Direct TMDB CDN media loading (Zero-Proxy Media Architecture):
-  - Posters: `https://image.tmdb.org/t/p/w500/{poster_path}`
-  - Backdrops / lightbox: `https://image.tmdb.org/t/p/w780/{file_path}` and `original`
-  - Person profiles: `https://image.tmdb.org/t/p/w185/{profile_path}`
-  - Trailers: embedded from `https://www.youtube.com/embed/{trailer_youtube_id}`
+- **React 18+** и **TypeScript**
+- **Vite** для разработки и production-сборки
+- **Tailwind CSS** для стилей
+- Прямая загрузка медиа с CDN TMDB (архитектура Zero-Proxy):
+  - постеры: `https://image.tmdb.org/t/p/w500/{poster_path}`;
+  - кадры и лайтбокс: `https://image.tmdb.org/t/p/w780/{file_path}` и
+    `https://image.tmdb.org/t/p/original/{file_path}`;
+  - профили персон: `https://image.tmdb.org/t/p/w185/{profile_path}` или
+    `https://image.tmdb.org/t/p/w300/{profile_path}`;
+  - трейлеры: `https://www.youtube.com/embed/{trailer_youtube_id}`.
 
-## Backend integration
+## Взаимодействие с бэкендом
 
-- REST API is served by the Spring Boot backend under `/api/v1`.
-- Authentication uses stateless JWT Bearer tokens (`Authorization: Bearer <accessToken>`).
-- In production the Nginx reverse proxy serves the built SPA and forwards `/api/*` to the backend.
+- REST API бэкенда доступен по префиксу `/api/v1`.
+- Аутентификация — stateless JWT Bearer:
+  `Authorization: Bearer <accessToken>`.
+- В production Nginx раздаёт собранное SPA и проксирует `/api/*` на бэкенд.
+- Если API вернул `X-Degraded-Mode: true`, интерфейс должен показать уведомление
+  о работе с локальным кэшем каталога.
 
-Do not add backend logic, media binaries, or secrets to this directory.
+## Язык интерфейса
+
+Все компоненты, подписи, поля ввода, экраны онбординга и уведомления должны быть
+на **русском языке (`ru-RU`)**. Технические идентификаторы и имена полей JSON
+остаются на английском.
+
+Не добавляйте в этот каталог серверную логику, бинарные медиафайлы или секреты.

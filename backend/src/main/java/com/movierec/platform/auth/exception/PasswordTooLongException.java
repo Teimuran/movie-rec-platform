@@ -7,6 +7,6 @@ package com.movierec.platform.auth.exception;
 public class PasswordTooLongException extends RuntimeException {
 
     public PasswordTooLongException() {
-        super("Password must not exceed 72 bytes when UTF-8 encoded");
+        super("Пароль не должен превышать 72 байта в кодировке UTF-8");
     }
 }

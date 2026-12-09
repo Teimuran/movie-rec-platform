@@ -1,32 +1,49 @@
-# Deployment
+# Развёртывание
 
-Network-hosting configuration for the movie recommendation platform.
+Конфигурация сетевого хостинга платформы подбора фильмов.
 
-## Layout (planned)
+## Планируемая структура
 
 ```
 deploy/
   nginx/
-    nginx.conf        # reverse proxy, SPA serving, gzip/brotli, rate limiting
-  backend.Dockerfile  # Spring Boot image (multi-stage Maven build)
+    nginx.conf        # обратный прокси, раздача SPA, gzip/brotli, rate limiting
+  backend.Dockerfile  # образ Spring Boot (multi-stage Maven build)
 ```
 
-## Topology
+## Топология
 
 ```
-Internet
+Интернет
    │  :80 / :443
    ▼
-Nginx (Alpine, reverse proxy + static SPA)
+Nginx (Alpine, обратный прокси + статическое SPA)
    │  /api/*  ──────────────►  backend:8080   (stateless JWT)
-   │  /*      ──────────────►  SPA static files
+   │  /*      ──────────────►  статические файлы SPA
    ▼
-PostgreSQL 16 (private `movie-net` bridge network, never published publicly)
+PostgreSQL 16 (приватная bridge-сеть `movie-net`, порт наружу не публикуется)
 ```
 
-## Principles
+## Принципы
 
-- The backend is **stateless** — no HTTP sessions, JWT Bearer authentication only.
-- PostgreSQL is reachable only over the internal Docker `movie-net` network in production.
-- TLS terminates at Nginx; the backend honours `X-Forwarded-*` headers.
-- All secrets and environment-specific values come from `.env` (never committed).
+- Бэкенд **stateless** — никаких HTTP-сессий, только JWT Bearer.
+- В production PostgreSQL доступен только внутри сети Docker `movie-net`.
+- TLS завершается на Nginx; бэкенд учитывает заголовки `X-Forwarded-*`.
+- Все секреты и параметры окружения берутся из `.env` и не коммитятся в Git.
+- Медиафайлы (постеры, кадры, трейлеры) не проходят через бэкенд: клиент
+  загружает их напрямую с CDN TMDB и YouTube.
+- Публикация PostgreSQL на хосте нужна только для локальной разработки. Если
+  порт `5432` занят, используйте `POSTGRES_PORT=5433`.
+
+## Переменные окружения
+
+Переменные описаны в корневом `.env.example`. Для production обязательно
+задайте собственные `POSTGRES_PASSWORD`, `JWT_SECRET`, `TMDB_API_KEY` и
+`KP_API_KEY`. JWT-секрет должен быть Base64-строкой не короче 256 бит после
+декодирования.
+
+## Язык документации и интерфейсов
+
+Вся документация, сообщения API и пользовательский интерфейс проекта должны быть
+на русском языке (`ru-RU`). Технические идентификаторы, HTTP-коды, ключи JSON,
+JWT-claims и имена колонок БД остаются на английском.

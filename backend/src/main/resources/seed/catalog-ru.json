@@ -1,0 +1,2750 @@
+{
+  "movies": [
+    {
+      "id": 157336,
+      "title": "Интерстеллар",
+      "originalTitle": "Interstellar",
+      "releaseYear": 2014,
+      "rating": 8.6,
+      "overview": "Когда засуха, пыльные бури и вымирание растений приводят человечество к продовольственному кризису, коллектив учёных отправляется сквозь червоточину в поисках нового дома для людей.",
+      "posterPath": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+      "trailerYoutubeId": "zSWdZVtXT7E",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "фантастика",
+        "драма",
+        "приключения"
+      ],
+      "backdrops": [
+        "/xJHokMbljvjADYdit5fK5VQsXEG.jpg",
+        "/8yM6bHh5rP4mJd8tZ3w1cQ7nV2f.jpg"
+      ],
+      "cast": [
+        {
+          "id": 10297,
+          "name": "Мэттью Макконахи",
+          "character": "Купер",
+          "photo": "/eSJWs0h65iEL1zF1kK78tUu9Wk5.jpg",
+          "order": 0
+        },
+        {
+          "id": 1813,
+          "name": "Энн Хэтэуэй",
+          "character": "Брэнд",
+          "photo": "/tLsplVU6TJ0GpaWvJSLjjZqRzuh.jpg",
+          "order": 1
+        },
+        {
+          "id": 83002,
+          "name": "Джессика Честейн",
+          "character": "Мёрф",
+          "photo": "/person-83002.jpg",
+          "order": 2
+        },
+        {
+          "id": 3895,
+          "name": "Майкл Кейн",
+          "character": "Профессор Брэнд",
+          "photo": "/person-3895.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "photo": "/xuAIuYSmsUzKlUMBFGVZaWsY3Z5.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 526,
+            "name": "Эмма Томас",
+            "job": "Producer"
+          },
+          {
+            "id": 527,
+            "name": "Чарльз Ровен",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 947,
+            "name": "Ханс Циммер",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 5580,
+            "name": "Хойте Ван Хойтема",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 27205,
+      "title": "Начало",
+      "originalTitle": "Inception",
+      "releaseYear": 2010,
+      "rating": 8.4,
+      "overview": "Вор, специализирующийся на краже идей из снов, получает задание внедрить чужую мысль в сознание наследника корпорации.",
+      "posterPath": "/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+      "trailerYoutubeId": "YoHD9XEInc0",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "фантастика",
+        "боевик",
+        "триллер"
+      ],
+      "backdrops": [
+        "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg",
+        "/9y2N7p8mQ4vR1cT6wZ3xK5jL0f.jpg"
+      ],
+      "cast": [
+        {
+          "id": 6193,
+          "name": "Леонардо ДиКаприо",
+          "character": "Дом Кобб",
+          "photo": "/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "order": 0
+        },
+        {
+          "id": 2524,
+          "name": "Том Харди",
+          "character": "Имс",
+          "photo": "/g2b7l5J0d8K3s6m4W0n1Qa9KVl0.jpg",
+          "order": 1
+        },
+        {
+          "id": 27578,
+          "name": "Эллиот Пейдж",
+          "character": "Ариадна",
+          "photo": "/person-27578.jpg",
+          "order": 2
+        },
+        {
+          "id": 8293,
+          "name": "Марион Котийяр",
+          "character": "Мэл",
+          "photo": "/person-8293.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "photo": "/xuAIuYSmsUzKlUMBFGVZaWsY3Z5.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 526,
+            "name": "Эмма Томас",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 947,
+            "name": "Ханс Циммер",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1174,
+            "name": "Уолли Пфистер",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 155,
+      "title": "Тёмный рыцарь",
+      "originalTitle": "The Dark Knight",
+      "releaseYear": 2008,
+      "rating": 8.5,
+      "overview": "Бэтмен противостоит Джокеру — хаотичному преступнику, который стремится погрузить Готэм в анархию.",
+      "posterPath": "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+      "trailerYoutubeId": "EXeTwQWrcwY",
+      "collectionId": 263,
+      "collectionName": "Трилогия Тёмного рыцаря",
+      "genres": [
+        "боевик",
+        "криминал",
+        "драма"
+      ],
+      "backdrops": [
+        "/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg",
+        "/hZkgoQYus5vegHoetLkCJzb17zJ.jpg"
+      ],
+      "cast": [
+        {
+          "id": 3894,
+          "name": "Кристиан Бейл",
+          "character": "Брюс Уэйн",
+          "photo": "/f4W0n1Qa9KVl0g2b7l5J0d8K3s6.jpg",
+          "order": 0
+        },
+        {
+          "id": 3896,
+          "name": "Хит Леджер",
+          "character": "Джокер",
+          "photo": "/person-3896.jpg",
+          "order": 1
+        },
+        {
+          "id": 64,
+          "name": "Гэри Олдман",
+          "character": "Джим Гордон",
+          "photo": "/person-64.jpg",
+          "order": 2
+        },
+        {
+          "id": 192,
+          "name": "Морган Фриман",
+          "character": "Люциус Фокс",
+          "photo": "/person-192.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "photo": "/xuAIuYSmsUzKlUMBFGVZaWsY3Z5.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 526,
+            "name": "Эмма Томас",
+            "job": "Producer"
+          },
+          {
+            "id": 527,
+            "name": "Чарльз Ровен",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 947,
+            "name": "Ханс Циммер",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1174,
+            "name": "Уолли Пфистер",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 272,
+      "title": "Бэтмен: Начало",
+      "originalTitle": "Batman Begins",
+      "releaseYear": 2005,
+      "rating": 7.7,
+      "overview": "Брюс Уэйн возвращается в Готэм и становится Бэтменом, чтобы бороться с преступностью и коррупцией.",
+      "posterPath": "/8RW2runSEc34IwKN2D1aPcJd2UL.jpg",
+      "trailerYoutubeId": "neY2xVmOfUM",
+      "collectionId": 263,
+      "collectionName": "Трилогия Тёмного рыцаря",
+      "genres": [
+        "боевик",
+        "драма",
+        "приключения"
+      ],
+      "backdrops": [
+        "/lh5lbisD4oDbD3JwDAkXAh3XQWp.jpg",
+        "/xJHokMbljvjADYdit5fK5VQsXEG.jpg"
+      ],
+      "cast": [
+        {
+          "id": 3894,
+          "name": "Кристиан Бейл",
+          "character": "Брюс Уэйн",
+          "photo": "/f4W0n1Qa9KVl0g2b7l5J0d8K3s6.jpg",
+          "order": 0
+        },
+        {
+          "id": 3897,
+          "name": "Лиам Нисон",
+          "character": "Анри Дюкар",
+          "photo": "/person-3897.jpg",
+          "order": 1
+        },
+        {
+          "id": 3898,
+          "name": "Кэти Холмс",
+          "character": "Рэйчел Доуз",
+          "photo": "/person-3898.jpg",
+          "order": 2
+        },
+        {
+          "id": 64,
+          "name": "Гэри Олдман",
+          "character": "Джим Гордон",
+          "photo": "/person-64.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "photo": "/xuAIuYSmsUzKlUMBFGVZaWsY3Z5.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 526,
+            "name": "Эмма Томас",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 947,
+            "name": "Ханс Циммер",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1174,
+            "name": "Уолли Пфистер",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 49026,
+      "title": "Тёмный рыцарь: Возрождение легенды",
+      "originalTitle": "The Dark Knight Rises",
+      "releaseYear": 2012,
+      "rating": 7.8,
+      "overview": "Бэтмен возвращается, чтобы остановить Бэйна, захватившего Готэм и раскрывшего старые тайны.",
+      "posterPath": "/hr0L2aueqlP2BYUZzWRWFHfQIwm.jpg",
+      "trailerYoutubeId": "g8evyE9TuYk",
+      "collectionId": 263,
+      "collectionName": "Трилогия Тёмного рыцаря",
+      "genres": [
+        "боевик",
+        "триллер",
+        "драма"
+      ],
+      "backdrops": [
+        "/f19OGD5354SS1fi4rlgWbV8rF1K.jpg",
+        "/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg"
+      ],
+      "cast": [
+        {
+          "id": 3894,
+          "name": "Кристиан Бейл",
+          "character": "Брюс Уэйн",
+          "photo": "/f4W0n1Qa9KVl0g2b7l5J0d8K3s6.jpg",
+          "order": 0
+        },
+        {
+          "id": 2524,
+          "name": "Том Харди",
+          "character": "Бэйн",
+          "photo": "/g2b7l5J0d8K3s6m4W0n1Qa9KVl0.jpg",
+          "order": 1
+        },
+        {
+          "id": 1813,
+          "name": "Энн Хэтэуэй",
+          "character": "Селина Кайл",
+          "photo": "/tLsplVU6TJ0GpaWvJSLjjZqRzuh.jpg",
+          "order": 2
+        },
+        {
+          "id": 8293,
+          "name": "Марион Котийяр",
+          "character": "Миранда Тейт",
+          "photo": "/person-8293.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "photo": "/xuAIuYSmsUzKlUMBFGVZaWsY3Z5.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 526,
+            "name": "Эмма Томас",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 947,
+            "name": "Ханс Циммер",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1174,
+            "name": "Уолли Пфистер",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 120,
+      "title": "Властелин колец: Братство Кольца",
+      "originalTitle": "The Lord of the Rings: The Fellowship of the Ring",
+      "releaseYear": 2001,
+      "rating": 8.4,
+      "overview": "Хоббит Фродо получает Кольцо Всевластья и отправляется в опасный поход к Огненной Горе.",
+      "posterPath": "/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+      "trailerYoutubeId": "V75dMMIW2B4",
+      "collectionId": 119,
+      "collectionName": "Властелин колец",
+      "genres": [
+        "фэнтези",
+        "приключения",
+        "драма"
+      ],
+      "backdrops": [
+        "/x2RS3uTcsJJX4CEHIUdnDUWrbox.jpg",
+        "/kY4c4nK4v0n5q8m2xT7pR1jL6f.jpg"
+      ],
+      "cast": [
+        {
+          "id": 109,
+          "name": "Элайджа Вуд",
+          "character": "Фродо",
+          "photo": "/l6m4W0n1Qa9KVl0g2b7l5J0d8K3.jpg",
+          "order": 0
+        },
+        {
+          "id": 1327,
+          "name": "Иэн Маккеллен",
+          "character": "Гэндальф",
+          "photo": "/m4W0n1Qa9KVl0g2b7l5J0d8K3s6.jpg",
+          "order": 1
+        },
+        {
+          "id": 110,
+          "name": "Вигго Мортенсен",
+          "character": "Арагорн",
+          "photo": "/n1Qa9KVl0g2b7l5J0d8K3s6m4W.jpg",
+          "order": 2
+        },
+        {
+          "id": 114,
+          "name": "Орландо Блум",
+          "character": "Леголас",
+          "photo": "/person-114.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 10865,
+            "name": "Питер Джексон",
+            "photo": "/b7l5J0d8K3s6m4W0n1Qa9KVl0g2.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 10865,
+            "name": "Питер Джексон",
+            "job": "Screenplay"
+          },
+          {
+            "id": 10866,
+            "name": "Фрэн Уолш",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 10867,
+            "name": "Барри Осборн",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 10868,
+            "name": "Говард Шор",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 10869,
+            "name": "Эндрю Лесни",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 121,
+      "title": "Властелин колец: Две крепости",
+      "originalTitle": "The Lord of the Rings: The Two Towers",
+      "releaseYear": 2002,
+      "rating": 8.4,
+      "overview": "Братство распадается, а Фродо и Сэм продолжают путь к Мордору, пока силы людей сражаются за Хельмову падь.",
+      "posterPath": "/5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg",
+      "trailerYoutubeId": "LbfMDwc4azU",
+      "collectionId": 119,
+      "collectionName": "Властелин колец",
+      "genres": [
+        "фэнтези",
+        "приключения",
+        "драма"
+      ],
+      "backdrops": [
+        "/p5V0n1Qa9KVl0g2b7l5J0d8K3s6.jpg",
+        "/x2RS3uTcsJJX4CEHIUdnDUWrbox.jpg"
+      ],
+      "cast": [
+        {
+          "id": 109,
+          "name": "Элайджа Вуд",
+          "character": "Фродо",
+          "photo": "/l6m4W0n1Qa9KVl0g2b7l5J0d8K3.jpg",
+          "order": 0
+        },
+        {
+          "id": 1327,
+          "name": "Иэн Маккеллен",
+          "character": "Гэндальф",
+          "photo": "/m4W0n1Qa9KVl0g2b7l5J0d8K3s6.jpg",
+          "order": 1
+        },
+        {
+          "id": 110,
+          "name": "Вигго Мортенсен",
+          "character": "Арагорн",
+          "photo": "/n1Qa9KVl0g2b7l5J0d8K3s6m4W.jpg",
+          "order": 2
+        },
+        {
+          "id": 10870,
+          "name": "Энди Серкис",
+          "character": "Голлум",
+          "photo": "/person-10870.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 10865,
+            "name": "Питер Джексон",
+            "photo": "/b7l5J0d8K3s6m4W0n1Qa9KVl0g2.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 10865,
+            "name": "Питер Джексон",
+            "job": "Screenplay"
+          },
+          {
+            "id": 10866,
+            "name": "Фрэн Уолш",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 10867,
+            "name": "Барри Осборн",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 10868,
+            "name": "Говард Шор",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 10869,
+            "name": "Эндрю Лесни",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 122,
+      "title": "Властелин колец: Возвращение короля",
+      "originalTitle": "The Lord of the Rings: The Return of the King",
+      "releaseYear": 2003,
+      "rating": 8.5,
+      "overview": "Фродо и Сэм приближаются к цели, а армии Средиземья дают последний бой силам Саурона.",
+      "posterPath": "/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
+      "trailerYoutubeId": "r5X-hFf6Bwo",
+      "collectionId": 119,
+      "collectionName": "Властелин колец",
+      "genres": [
+        "фэнтези",
+        "приключения",
+        "драма"
+      ],
+      "backdrops": [
+        "/9DeGfFIqjph5CBFVQrD6wv9S7rj.jpg",
+        "/x2RS3uTcsJJX4CEHIUdnDUWrbox.jpg"
+      ],
+      "cast": [
+        {
+          "id": 109,
+          "name": "Элайджа Вуд",
+          "character": "Фродо",
+          "photo": "/l6m4W0n1Qa9KVl0g2b7l5J0d8K3.jpg",
+          "order": 0
+        },
+        {
+          "id": 1327,
+          "name": "Иэн Маккеллен",
+          "character": "Гэндальф",
+          "photo": "/m4W0n1Qa9KVl0g2b7l5J0d8K3s6.jpg",
+          "order": 1
+        },
+        {
+          "id": 110,
+          "name": "Вигго Мортенсен",
+          "character": "Арагорн",
+          "photo": "/n1Qa9KVl0g2b7l5J0d8K3s6m4W.jpg",
+          "order": 2
+        },
+        {
+          "id": 114,
+          "name": "Орландо Блум",
+          "character": "Леголас",
+          "photo": "/person-114.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 10865,
+            "name": "Питер Джексон",
+            "photo": "/b7l5J0d8K3s6m4W0n1Qa9KVl0g2.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 10865,
+            "name": "Питер Джексон",
+            "job": "Screenplay"
+          },
+          {
+            "id": 10866,
+            "name": "Фрэн Уолш",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 10867,
+            "name": "Барри Осборн",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 10868,
+            "name": "Говард Шор",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 10869,
+            "name": "Эндрю Лесни",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 603,
+      "title": "Матрица",
+      "originalTitle": "The Matrix",
+      "releaseYear": 1999,
+      "rating": 8.2,
+      "overview": "Хакер Нео узнаёт, что реальность — компьютерная симуляция, и присоединяется к сопротивлению машинному миру.",
+      "posterPath": "/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+      "trailerYoutubeId": "vKQi3bBA1y8",
+      "collectionId": 2344,
+      "collectionName": "Матрица",
+      "genres": [
+        "фантастика",
+        "боевик"
+      ],
+      "backdrops": [
+        "/fNG7i7RqMErkcqhohV2a6cV1Ehy.jpg",
+        "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg"
+      ],
+      "cast": [
+        {
+          "id": 6384,
+          "name": "Киану Ривз",
+          "character": "Нео",
+          "photo": "/i0d8K3s6m4W0n1Qa9KVl0g2b7l5.jpg",
+          "order": 0
+        },
+        {
+          "id": 2975,
+          "name": "Лоуренс Фишбёрн",
+          "character": "Морфеус",
+          "photo": "/j8K3s6m4W0n1Qa9KVl0g2b7l5J0.jpg",
+          "order": 1
+        },
+        {
+          "id": 530,
+          "name": "Кэрри-Энн Мосс",
+          "character": "Тринити",
+          "photo": "/k3s6m4W0n1Qa9KVl0g2b7l5J0d8.jpg",
+          "order": 2
+        },
+        {
+          "id": 1331,
+          "name": "Хьюго Уивинг",
+          "character": "Агент Смит",
+          "photo": "/person-1331.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 933,
+            "name": "Лана Вачовски",
+            "photo": "/person-933.jpg"
+          },
+          {
+            "id": 9331,
+            "name": "Лилли Вачовски",
+            "photo": "/person-9331.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 933,
+            "name": "Лана Вачовски",
+            "job": "Screenplay"
+          },
+          {
+            "id": 9331,
+            "name": "Лилли Вачовски",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1090,
+            "name": "Джоэл Силвер",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1091,
+            "name": "Дон Дэвис",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1092,
+            "name": "Билл Поуп",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 604,
+      "title": "Матрица: Перезагрузка",
+      "originalTitle": "The Matrix Reloaded",
+      "releaseYear": 2003,
+      "rating": 7.0,
+      "overview": "Нео и его союзники ищут Архитектора Матрицы, чтобы остановить уничтожение Сиона.",
+      "posterPath": "/9TGHDvWrqKBzwDxDodHYXEmOE6J.jpg",
+      "trailerYoutubeId": "zsgqN2Z5l6w",
+      "collectionId": 2344,
+      "collectionName": "Матрица",
+      "genres": [
+        "фантастика",
+        "боевик"
+      ],
+      "backdrops": [
+        "/fNG7i7RqMErkcqhohV2a6cV1Ehy.jpg",
+        "/9y2N7p8mQ4vR1cT6wZ3xK5jL0f.jpg"
+      ],
+      "cast": [
+        {
+          "id": 6384,
+          "name": "Киану Ривз",
+          "character": "Нео",
+          "photo": "/i0d8K3s6m4W0n1Qa9KVl0g2b7l5.jpg",
+          "order": 0
+        },
+        {
+          "id": 2975,
+          "name": "Лоуренс Фишбёрн",
+          "character": "Морфеус",
+          "photo": "/j8K3s6m4W0n1Qa9KVl0g2b7l5J0.jpg",
+          "order": 1
+        },
+        {
+          "id": 530,
+          "name": "Кэрри-Энн Мосс",
+          "character": "Тринити",
+          "photo": "/k3s6m4W0n1Qa9KVl0g2b7l5J0d8.jpg",
+          "order": 2
+        },
+        {
+          "id": 531,
+          "name": "Моника Беллуччи",
+          "character": "Персефона",
+          "photo": "/person-531.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 933,
+            "name": "Лана Вачовски",
+            "photo": "/person-933.jpg"
+          },
+          {
+            "id": 9331,
+            "name": "Лилли Вачовски",
+            "photo": "/person-9331.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 933,
+            "name": "Лана Вачовски",
+            "job": "Screenplay"
+          },
+          {
+            "id": 9331,
+            "name": "Лилли Вачовски",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1090,
+            "name": "Джоэл Силвер",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1091,
+            "name": "Дон Дэвис",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1092,
+            "name": "Билл Поуп",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 605,
+      "title": "Матрица: Революция",
+      "originalTitle": "The Matrix Revolutions",
+      "releaseYear": 2003,
+      "rating": 6.7,
+      "overview": "Финальная битва за Сион разворачивается одновременно в реальном мире и внутри Матрицы.",
+      "posterPath": "/fzmM0AB60QQJZqljZYSZZbPCm7x.jpg",
+      "trailerYoutubeId": "hMbexkqOLOI",
+      "collectionId": 2344,
+      "collectionName": "Матрица",
+      "genres": [
+        "фантастика",
+        "боевик"
+      ],
+      "backdrops": [
+        "/fNG7i7RqMErkcqhohV2a6cV1Ehy.jpg",
+        "/p5V0n1Qa9KVl0g2b7l5J0d8K3s6.jpg"
+      ],
+      "cast": [
+        {
+          "id": 6384,
+          "name": "Киану Ривз",
+          "character": "Нео",
+          "photo": "/i0d8K3s6m4W0n1Qa9KVl0g2b7l5.jpg",
+          "order": 0
+        },
+        {
+          "id": 2975,
+          "name": "Лоуренс Фишбёрн",
+          "character": "Морфеус",
+          "photo": "/j8K3s6m4W0n1Qa9KVl0g2b7l5J0.jpg",
+          "order": 1
+        },
+        {
+          "id": 530,
+          "name": "Кэрри-Энн Мосс",
+          "character": "Тринити",
+          "photo": "/k3s6m4W0n1Qa9KVl0g2b7l5J0d8.jpg",
+          "order": 2
+        },
+        {
+          "id": 1331,
+          "name": "Хьюго Уивинг",
+          "character": "Агент Смит",
+          "photo": "/person-1331.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 933,
+            "name": "Лана Вачовски",
+            "photo": "/person-933.jpg"
+          },
+          {
+            "id": 9331,
+            "name": "Лилли Вачовски",
+            "photo": "/person-9331.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 933,
+            "name": "Лана Вачовски",
+            "job": "Screenplay"
+          },
+          {
+            "id": 9331,
+            "name": "Лилли Вачовски",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1090,
+            "name": "Джоэл Силвер",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1091,
+            "name": "Дон Дэвис",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1092,
+            "name": "Билл Поуп",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 438631,
+      "title": "Дюна",
+      "originalTitle": "Dune",
+      "releaseYear": 2021,
+      "rating": 8.0,
+      "overview": "Пол Атрейдес оказывается в центре борьбы за планету Арракис — единственный источник спайса.",
+      "posterPath": "/d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
+      "trailerYoutubeId": "n9xhJrPXop4",
+      "collectionId": 726871,
+      "collectionName": "Дюна",
+      "genres": [
+        "фантастика",
+        "драма",
+        "приключения"
+      ],
+      "backdrops": [
+        "/jYEW5xZkZk2WTrdbMGAPFuBqbDc.jpg",
+        "/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg"
+      ],
+      "cast": [
+        {
+          "id": 1190668,
+          "name": "Тимоти Шаламе",
+          "character": "Пол Атрейдес",
+          "photo": "/o9KVl0g2b7l5J0d8K3s6m4W0n1Q.jpg",
+          "order": 0
+        },
+        {
+          "id": 933238,
+          "name": "Ребекка Фергюсон",
+          "character": "Леди Джессика",
+          "photo": "/person-933238.jpg",
+          "order": 1
+        },
+        {
+          "id": 30614,
+          "name": "Оскар Айзек",
+          "character": "Герцог Лето",
+          "photo": "/person-30614.jpg",
+          "order": 2
+        },
+        {
+          "id": 505710,
+          "name": "Зендея",
+          "character": "Чани",
+          "photo": "/p0g2b7l5J0d8K3s6m4W0n1Qa9KV.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 137427,
+            "name": "Дени Вильнёв",
+            "photo": "/a9KVl0g2b7l5J0d8K3s6m4W0n1Q.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 137427,
+            "name": "Дени Вильнёв",
+            "job": "Screenplay"
+          },
+          {
+            "id": 137428,
+            "name": "Джон Спэйтс",
+            "job": "Screenplay"
+          },
+          {
+            "id": 137429,
+            "name": "Эрик Рот",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 137430,
+            "name": "Мэри Пэрент",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 947,
+            "name": "Ханс Циммер",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 137431,
+            "name": "Грег Фрейзер",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 693134,
+      "title": "Дюна: Часть вторая",
+      "originalTitle": "Dune: Part Two",
+      "releaseYear": 2024,
+      "rating": 8.2,
+      "overview": "Пол объединяется с фрименами и ведёт войну против заговорщиков, уничтоживших его семью.",
+      "posterPath": "/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+      "trailerYoutubeId": "Way9Dexny3w",
+      "collectionId": 726871,
+      "collectionName": "Дюна",
+      "genres": [
+        "фантастика",
+        "драма",
+        "приключения"
+      ],
+      "backdrops": [
+        "/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg",
+        "/jYEW5xZkZk2WTrdbMGAPFuBqbDc.jpg"
+      ],
+      "cast": [
+        {
+          "id": 1190668,
+          "name": "Тимоти Шаламе",
+          "character": "Пол Атрейдес",
+          "photo": "/o9KVl0g2b7l5J0d8K3s6m4W0n1Q.jpg",
+          "order": 0
+        },
+        {
+          "id": 505710,
+          "name": "Зендея",
+          "character": "Чани",
+          "photo": "/p0g2b7l5J0d8K3s6m4W0n1Qa9KV.jpg",
+          "order": 1
+        },
+        {
+          "id": 933238,
+          "name": "Ребекка Фергюсон",
+          "character": "Леди Джессика",
+          "photo": "/person-933238.jpg",
+          "order": 2
+        },
+        {
+          "id": 137432,
+          "name": "Остин Батлер",
+          "character": "Фейд-Раута",
+          "photo": "/person-137432.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 137427,
+            "name": "Дени Вильнёв",
+            "photo": "/a9KVl0g2b7l5J0d8K3s6m4W0n1Q.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 137427,
+            "name": "Дени Вильнёв",
+            "job": "Screenplay"
+          },
+          {
+            "id": 137428,
+            "name": "Джон Спэйтс",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 137430,
+            "name": "Мэри Пэрент",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 947,
+            "name": "Ханс Циммер",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 137431,
+            "name": "Грег Фрейзер",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 238,
+      "title": "Крёстный отец",
+      "originalTitle": "The Godfather",
+      "releaseYear": 1972,
+      "rating": 8.7,
+      "overview": "Глава мафиозной семьи Дон Вито Корлеоне передаёт дела сыну Майклу, который втягивается в криминальный мир.",
+      "posterPath": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+      "trailerYoutubeId": "sY1S34973zA",
+      "collectionId": 230,
+      "collectionName": "Крёстный отец",
+      "genres": [
+        "криминал",
+        "драма"
+      ],
+      "backdrops": [
+        "/tmU7GeKVybMWFButWEGl2M4GeiP.jpg",
+        "/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg"
+      ],
+      "cast": [
+        {
+          "id": 3084,
+          "name": "Марлон Брандо",
+          "character": "Дон Вито Корлеоне",
+          "photo": "/person-3084.jpg",
+          "order": 0
+        },
+        {
+          "id": 1158,
+          "name": "Аль Пачино",
+          "character": "Майкл Корлеоне",
+          "photo": "/q2b7l5J0d8K3s6m4W0n1Qa9KVl0g.jpg",
+          "order": 1
+        },
+        {
+          "id": 3085,
+          "name": "Джеймс Каан",
+          "character": "Сонни Корлеоне",
+          "photo": "/person-3085.jpg",
+          "order": 2
+        },
+        {
+          "id": 3086,
+          "name": "Роберт Дювалл",
+          "character": "Том Хейген",
+          "photo": "/person-3086.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 1776,
+            "name": "Фрэнсис Форд Коппола",
+            "photo": "/e6m4W0n1Qa9KVl0g2b7l5J0d8K3.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 1776,
+            "name": "Фрэнсис Форд Коппола",
+            "job": "Screenplay"
+          },
+          {
+            "id": 3087,
+            "name": "Марио Пьюзо",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 3088,
+            "name": "Альберт Радди",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 3089,
+            "name": "Нино Рота",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 3090,
+            "name": "Гордон Уиллис",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 240,
+      "title": "Крёстный отец 2",
+      "originalTitle": "The Godfather Part II",
+      "releaseYear": 1974,
+      "rating": 8.6,
+      "overview": "Майкл расширяет империю семьи, пока параллельно показана история молодого Вито Корлеоне.",
+      "posterPath": "/hek3koDUyRQk7FIhPXsa6mT2Zc3.jpg",
+      "trailerYoutubeId": "9O1Iy9od7-A",
+      "collectionId": 230,
+      "collectionName": "Крёстный отец",
+      "genres": [
+        "криминал",
+        "драма"
+      ],
+      "backdrops": [
+        "/tmU7GeKVybMWFButWEGl2M4GeiP.jpg",
+        "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg"
+      ],
+      "cast": [
+        {
+          "id": 1158,
+          "name": "Аль Пачино",
+          "character": "Майкл Корлеоне",
+          "photo": "/q2b7l5J0d8K3s6m4W0n1Qa9KVl0g.jpg",
+          "order": 0
+        },
+        {
+          "id": 380,
+          "name": "Роберт Де Ниро",
+          "character": "Молодой Вито Корлеоне",
+          "photo": "/r7l5J0d8K3s6m4W0n1Qa9KVl0g2b.jpg",
+          "order": 1
+        },
+        {
+          "id": 3091,
+          "name": "Дайан Китон",
+          "character": "Кей Адамс",
+          "photo": "/person-3091.jpg",
+          "order": 2
+        },
+        {
+          "id": 3086,
+          "name": "Роберт Дювалл",
+          "character": "Том Хейген",
+          "photo": "/person-3086.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 1776,
+            "name": "Фрэнсис Форд Коппола",
+            "photo": "/e6m4W0n1Qa9KVl0g2b7l5J0d8K3.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 1776,
+            "name": "Фрэнсис Форд Коппола",
+            "job": "Screenplay"
+          },
+          {
+            "id": 3087,
+            "name": "Марио Пьюзо",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 3088,
+            "name": "Альберт Радди",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 3089,
+            "name": "Нино Рота",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 3090,
+            "name": "Гордон Уиллис",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 872585,
+      "title": "Оппенгеймер",
+      "originalTitle": "Oppenheimer",
+      "releaseYear": 2023,
+      "rating": 8.1,
+      "overview": "История физика Роберта Оппенгеймера, возглавившего Манхэттенский проект и создание атомной бомбы.",
+      "posterPath": "/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+      "trailerYoutubeId": "uYPbbksJxIg",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "драма",
+        "история",
+        "триллер"
+      ],
+      "backdrops": [
+        "/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg",
+        "/xJHokMbljvjADYdit5fK5VQsXEG.jpg"
+      ],
+      "cast": [
+        {
+          "id": 2037,
+          "name": "Киллиан Мёрфи",
+          "character": "Роберт Оппенгеймер",
+          "photo": "/h5J0d8K3s6m4W0n1Qa9KVl0g2b7.jpg",
+          "order": 0
+        },
+        {
+          "id": 5081,
+          "name": "Эмили Блант",
+          "character": "Кэтрин Оппенгеймер",
+          "photo": "/person-5081.jpg",
+          "order": 1
+        },
+        {
+          "id": 1892,
+          "name": "Мэтт Дэймон",
+          "character": "Лесли Гроувс",
+          "photo": "/person-1892.jpg",
+          "order": 2
+        },
+        {
+          "id": 3223,
+          "name": "Роберт Дауни-мл.",
+          "character": "Льюис Штраусс",
+          "photo": "/person-3223.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "photo": "/xuAIuYSmsUzKlUMBFGVZaWsY3Z5.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 526,
+            "name": "Эмма Томас",
+            "job": "Producer"
+          },
+          {
+            "id": 527,
+            "name": "Чарльз Ровен",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 137434,
+            "name": "Людвиг Йоранссон",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 5580,
+            "name": "Хойте Ван Хойтема",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 374720,
+      "title": "Дюнкерк",
+      "originalTitle": "Dunkirk",
+      "releaseYear": 2017,
+      "rating": 7.5,
+      "overview": "Хроника эвакуации британских солдат из Дюнкерка в 1940 году, показанная с земли, моря и воздуха.",
+      "posterPath": "/ebSnODDg9lbsMIaWg2uAbjn7TO5.jpg",
+      "trailerYoutubeId": "F-eMt3SrfFU",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "военный",
+        "драма",
+        "триллер"
+      ],
+      "backdrops": [
+        "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg",
+        "/xJHokMbljvjADYdit5fK5VQsXEG.jpg"
+      ],
+      "cast": [
+        {
+          "id": 137435,
+          "name": "Фионн Уайтхед",
+          "character": "Томми",
+          "photo": "/person-137435.jpg",
+          "order": 0
+        },
+        {
+          "id": 2524,
+          "name": "Том Харди",
+          "character": "Фарриер",
+          "photo": "/g2b7l5J0d8K3s6m4W0n1Qa9KVl0.jpg",
+          "order": 1
+        },
+        {
+          "id": 2037,
+          "name": "Киллиан Мёрфи",
+          "character": "Шиффер",
+          "photo": "/h5J0d8K3s6m4W0n1Qa9KVl0g2b7.jpg",
+          "order": 2
+        },
+        {
+          "id": 137436,
+          "name": "Гарри Стайлс",
+          "character": "Алекс",
+          "photo": "/person-137436.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "photo": "/xuAIuYSmsUzKlUMBFGVZaWsY3Z5.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 526,
+            "name": "Эмма Томас",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 947,
+            "name": "Ханс Циммер",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 5580,
+            "name": "Хойте Ван Хойтема",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 577922,
+      "title": "Довод",
+      "originalTitle": "Tenet",
+      "releaseYear": 2020,
+      "rating": 7.3,
+      "overview": "Секретный агент осваивает технологию инверсии времени, чтобы предотвратить глобальную катастрофу.",
+      "posterPath": "/k68nPLbIST6NP96JmTxmZijEvCA.jpg",
+      "trailerYoutubeId": "LdOM0x0XDMo",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "фантастика",
+        "боевик",
+        "триллер"
+      ],
+      "backdrops": [
+        "/xJHokMbljvjADYdit5fK5VQsXEG.jpg",
+        "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg"
+      ],
+      "cast": [
+        {
+          "id": 137437,
+          "name": "Джон Дэвид Вашингтон",
+          "character": "Протагонист",
+          "photo": "/person-137437.jpg",
+          "order": 0
+        },
+        {
+          "id": 11288,
+          "name": "Роберт Паттинсон",
+          "character": "Нил",
+          "photo": "/person-11288.jpg",
+          "order": 1
+        },
+        {
+          "id": 137438,
+          "name": "Элизабет Дебики",
+          "character": "Кэт",
+          "photo": "/person-137438.jpg",
+          "order": 2
+        },
+        {
+          "id": 2037,
+          "name": "Киллиан Мёрфи",
+          "character": "Андрей Сэтор",
+          "photo": "/h5J0d8K3s6m4W0n1Qa9KVl0g2b7.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "photo": "/xuAIuYSmsUzKlUMBFGVZaWsY3Z5.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 525,
+            "name": "Кристофер Нолан",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 526,
+            "name": "Эмма Томас",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 137434,
+            "name": "Людвиг Йоранссон",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 5580,
+            "name": "Хойте Ван Хойтема",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 329865,
+      "title": "Прибытие",
+      "originalTitle": "Arrival",
+      "releaseYear": 2016,
+      "rating": 7.6,
+      "overview": "Лингвист пытается установить контакт с пришельцами и понимает, что их язык меняет представление о времени.",
+      "posterPath": "/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg",
+      "trailerYoutubeId": "tFMo3UJ4B4g",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "фантастика",
+        "драма",
+        "детектив"
+      ],
+      "backdrops": [
+        "/jYEW5xZkZk2WTrdbMGAPFuBqbDc.jpg",
+        "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg"
+      ],
+      "cast": [
+        {
+          "id": 9273,
+          "name": "Эми Адамс",
+          "character": "Луиза Бэнкс",
+          "photo": "/person-9273.jpg",
+          "order": 0
+        },
+        {
+          "id": 17698,
+          "name": "Джереми Реннер",
+          "character": "Иан Доннелли",
+          "photo": "/person-17698.jpg",
+          "order": 1
+        },
+        {
+          "id": 2232,
+          "name": "Форест Уитакер",
+          "character": "Полковник Вебер",
+          "photo": "/person-2232.jpg",
+          "order": 2
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 137427,
+            "name": "Дени Вильнёв",
+            "photo": "/a9KVl0g2b7l5J0d8K3s6m4W0n1Q.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 137439,
+            "name": "Эрик Хайссерер",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 137440,
+            "name": "Шон Леви",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 137441,
+            "name": "Йохан Йоханнссон",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 137442,
+            "name": "Брэдфорд Янг",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 335984,
+      "title": "Бегущий по лезвию 2049",
+      "originalTitle": "Blade Runner 2049",
+      "releaseYear": 2017,
+      "rating": 7.6,
+      "overview": "Офицер Кей из полиции Лос-Анджелеса раскрывает тайну, способную изменить отношения людей и репликантов.",
+      "posterPath": "/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg",
+      "trailerYoutubeId": "gCcx85zbxz4",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "фантастика",
+        "драма",
+        "триллер"
+      ],
+      "backdrops": [
+        "/ilRyazdMJwN05exqhwK4tMKBYZs.jpg",
+        "/jYEW5xZkZk2WTrdbMGAPFuBqbDc.jpg"
+      ],
+      "cast": [
+        {
+          "id": 10859,
+          "name": "Райан Гослинг",
+          "character": "Кей",
+          "photo": "/person-10859.jpg",
+          "order": 0
+        },
+        {
+          "id": 30614,
+          "name": "Оскар Айзек",
+          "character": "Рик Декард",
+          "photo": "/person-30614.jpg",
+          "order": 1
+        },
+        {
+          "id": 137443,
+          "name": "Ана де Армас",
+          "character": "Джой",
+          "photo": "/person-137443.jpg",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "name": "Харрисон Форд",
+          "character": "Рик Декард",
+          "photo": "/person-3.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 137427,
+            "name": "Дени Вильнёв",
+            "photo": "/a9KVl0g2b7l5J0d8K3s6m4W0n1Q.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 137444,
+            "name": "Хэмптон Фанчер",
+            "job": "Screenplay"
+          },
+          {
+            "id": 137445,
+            "name": "Майкл Грин",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 137446,
+            "name": "Эндрю Косоув",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 947,
+            "name": "Ханс Циммер",
+            "job": "Original Music Composer"
+          },
+          {
+            "id": 137447,
+            "name": "Бенджамин Уоллфиш",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 137448,
+            "name": "Роджер Дикинс",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 680,
+      "title": "Криминальное чтиво",
+      "originalTitle": "Pulp Fiction",
+      "releaseYear": 1994,
+      "rating": 8.5,
+      "overview": "Несколько криминальных историй переплетаются в нелинейной хронике о киллерах, боксёре и ограблении закусочной.",
+      "posterPath": "/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg",
+      "trailerYoutubeId": "s7EdQ4FqbhY",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "криминал",
+        "драма"
+      ],
+      "backdrops": [
+        "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+        "/tmU7GeKVybMWFButWEGl2M4GeiP.jpg"
+      ],
+      "cast": [
+        {
+          "id": 8891,
+          "name": "Джон Траволта",
+          "character": "Винсент Вега",
+          "photo": "/person-8891.jpg",
+          "order": 0
+        },
+        {
+          "id": 2231,
+          "name": "Сэмюэл Л. Джексон",
+          "character": "Джулс Уиннфилд",
+          "photo": "/person-2231.jpg",
+          "order": 1
+        },
+        {
+          "id": 139,
+          "name": "Ума Турман",
+          "character": "Мия Уоллас",
+          "photo": "/person-139.jpg",
+          "order": 2
+        },
+        {
+          "id": 62,
+          "name": "Брюс Уиллис",
+          "character": "Бутч Кулидж",
+          "photo": "/person-62.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 138,
+            "name": "Квентин Тарантино",
+            "photo": "/c3s6m4W0n1Qa9KVl0g2b7l5J0d8.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 138,
+            "name": "Квентин Тарантино",
+            "job": "Screenplay"
+          },
+          {
+            "id": 1381,
+            "name": "Роджер Эвери",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1382,
+            "name": "Лоуренс Бендер",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1383,
+            "name": "Various Artists",
+            "job": "Music Supervisor"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1384,
+            "name": "Анджей Секула",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 68718,
+      "title": "Джанго освобождённый",
+      "originalTitle": "Django Unchained",
+      "releaseYear": 2012,
+      "rating": 8.1,
+      "overview": "Освобождённый раб Джанго отправляется вместе с охотником за головами спасать жену из поместья жестокого плантатора.",
+      "posterPath": "/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",
+      "trailerYoutubeId": "0fUCuvNlOCg",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "вестерн",
+        "драма",
+        "боевик"
+      ],
+      "backdrops": [
+        "/2oZklIzUbvZXXzIFzv7Hi68d6xf.jpg",
+        "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg"
+      ],
+      "cast": [
+        {
+          "id": 134,
+          "name": "Джейми Фокс",
+          "character": "Джанго",
+          "photo": "/person-134.jpg",
+          "order": 0
+        },
+        {
+          "id": 27319,
+          "name": "Кристоф Вальц",
+          "character": "Доктор Кинг Шульц",
+          "photo": "/person-27319.jpg",
+          "order": 1
+        },
+        {
+          "id": 6193,
+          "name": "Леонардо ДиКаприо",
+          "character": "Кэлвин Кэнди",
+          "photo": "/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "order": 2
+        },
+        {
+          "id": 1385,
+          "name": "Керри Вашингтон",
+          "character": "Брумхильда",
+          "photo": "/person-1385.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 138,
+            "name": "Квентин Тарантино",
+            "photo": "/c3s6m4W0n1Qa9KVl0g2b7l5J0d8.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 138,
+            "name": "Квентин Тарантино",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1386,
+            "name": "Стейси Шер",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1387,
+            "name": "Эннио Морриконе",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1388,
+            "name": "Роберт Ричардсон",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 16869,
+      "title": "Бесславные ублюдки",
+      "originalTitle": "Inglourious Basterds",
+      "releaseYear": 2009,
+      "rating": 8.1,
+      "overview": "Отряд американских солдат и французская киноактриса готовят покушение на нацистских лидеров.",
+      "posterPath": "/7sfbEnaARXDDhKm0CZ7D7uc2sbo.jpg",
+      "trailerYoutubeId": "KnrRy6kSFF0",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "военный",
+        "драма",
+        "триллер"
+      ],
+      "backdrops": [
+        "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+        "/xJHokMbljvjADYdit5fK5VQsXEG.jpg"
+      ],
+      "cast": [
+        {
+          "id": 287,
+          "name": "Брэд Питт",
+          "character": "Альдо Рейн",
+          "photo": "/t8K3s6m4W0n1Qa9KVl0g2b7l5J0d.jpg",
+          "order": 0
+        },
+        {
+          "id": 27319,
+          "name": "Кристоф Вальц",
+          "character": "Ганс Ланда",
+          "photo": "/person-27319.jpg",
+          "order": 1
+        },
+        {
+          "id": 1389,
+          "name": "Мелани Лоран",
+          "character": "Шошанна Дрейфус",
+          "photo": "/person-1389.jpg",
+          "order": 2
+        },
+        {
+          "id": 1390,
+          "name": "Дайан Крюгер",
+          "character": "Бриджет фон Хаммерсмарк",
+          "photo": "/person-1390.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 138,
+            "name": "Квентин Тарантино",
+            "photo": "/c3s6m4W0n1Qa9KVl0g2b7l5J0d8.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 138,
+            "name": "Квентин Тарантино",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1382,
+            "name": "Лоуренс Бендер",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1387,
+            "name": "Эннио Морриконе",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1388,
+            "name": "Роберт Ричардсон",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 550,
+      "title": "Бойцовский клуб",
+      "originalTitle": "Fight Club",
+      "releaseYear": 1999,
+      "rating": 8.4,
+      "overview": "Скучающий офисный работник знакомится с Тайлером Дёрденом и создаёт подпольный бойцовский клуб.",
+      "posterPath": "/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",
+      "trailerYoutubeId": "qtRKdVHc-cE",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "триллер",
+        "драма"
+      ],
+      "backdrops": [
+        "/hZkgoQYus5vegHoetLkCJzb17zJ.jpg",
+        "/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg"
+      ],
+      "cast": [
+        {
+          "id": 287,
+          "name": "Брэд Питт",
+          "character": "Тайлер Дёрден",
+          "photo": "/t8K3s6m4W0n1Qa9KVl0g2b7l5J0d.jpg",
+          "order": 0
+        },
+        {
+          "id": 819,
+          "name": "Эдвард Нортон",
+          "character": "Рассказчик",
+          "photo": "/person-819.jpg",
+          "order": 1
+        },
+        {
+          "id": 1391,
+          "name": "Хелена Бонем Картер",
+          "character": "Марла Сингер",
+          "photo": "/person-1391.jpg",
+          "order": 2
+        },
+        {
+          "id": 1392,
+          "name": "Мит Лоуф",
+          "character": "Боб Полсон",
+          "photo": "/person-1392.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 7467,
+            "name": "Дэвид Финчер",
+            "photo": "/d8K3s6m4W0n1Qa9KVl0g2b7l5J0.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 1393,
+            "name": "Джим Улс",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1394,
+            "name": "Арт Линсон",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1395,
+            "name": "The Dust Brothers",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1396,
+            "name": "Джефф Кроненвет",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "title": "Форрест Гамп",
+      "originalTitle": "Forrest Gump",
+      "releaseYear": 1994,
+      "rating": 8.5,
+      "overview": "История добродушного Форреста Гампа, который случайно оказывается участником ключевых событий XX века.",
+      "posterPath": "/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg",
+      "trailerYoutubeId": "bLvqoHBptjg",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "драма",
+        "мелодрама",
+        "комедия"
+      ],
+      "backdrops": [
+        "/7c9UVPPiTPltouxRVY6N9uugaVA.jpg",
+        "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg"
+      ],
+      "cast": [
+        {
+          "id": 31,
+          "name": "Том Хэнкс",
+          "character": "Форрест Гамп",
+          "photo": "/s5J0d8K3s6m4W0n1Qa9KVl0g2b7l.jpg",
+          "order": 0
+        },
+        {
+          "id": 32,
+          "name": "Робин Райт",
+          "character": "Дженни Курран",
+          "photo": "/person-32.jpg",
+          "order": 1
+        },
+        {
+          "id": 33,
+          "name": "Гэри Синиз",
+          "character": "Лейтенант Дэн",
+          "photo": "/person-33.jpg",
+          "order": 2
+        },
+        {
+          "id": 34,
+          "name": "Салли Филд",
+          "character": "Миссис Гамп",
+          "photo": "/person-34.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 24,
+            "name": "Роберт Земекис",
+            "photo": "/person-24.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 137429,
+            "name": "Эрик Рот",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1397,
+            "name": "Стив Тиш",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1398,
+            "name": "Алан Сильвестри",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1399,
+            "name": "Дон Бёрджесс",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 497,
+      "title": "Зелёная миля",
+      "originalTitle": "The Green Mile",
+      "releaseYear": 1999,
+      "rating": 8.5,
+      "overview": "Тюремный надзиратель сталкивается с заключённым, обладающим сверхъестественным даром исцеления.",
+      "posterPath": "/8VG8fDNiy50H4FedGwdSV7t92R0.jpg",
+      "trailerYoutubeId": "Ki4haFrqSrw",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "драма",
+        "фэнтези",
+        "криминал"
+      ],
+      "backdrops": [
+        "/hZkgoQYus5vegHoetLkCJzb17zJ.jpg",
+        "/7c9UVPPiTPltouxRVY6N9uugaVA.jpg"
+      ],
+      "cast": [
+        {
+          "id": 31,
+          "name": "Том Хэнкс",
+          "character": "Пол Эджкомб",
+          "photo": "/s5J0d8K3s6m4W0n1Qa9KVl0g2b7l.jpg",
+          "order": 0
+        },
+        {
+          "id": 1400,
+          "name": "Майкл Кларк Дункан",
+          "character": "Джон Коффи",
+          "photo": "/person-1400.jpg",
+          "order": 1
+        },
+        {
+          "id": 1401,
+          "name": "Дэвид Морс",
+          "character": "Брут Хоуэлл",
+          "photo": "/person-1401.jpg",
+          "order": 2
+        },
+        {
+          "id": 1402,
+          "name": "Бонни Хант",
+          "character": "Джен Эджкомб",
+          "photo": "/person-1402.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 4027,
+            "name": "Фрэнк Дарабонт",
+            "photo": "/person-4027.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 4027,
+            "name": "Фрэнк Дарабонт",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 4027,
+            "name": "Фрэнк Дарабонт",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1403,
+            "name": "Томас Ньюман",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1404,
+            "name": "Дэвид Таттерсолл",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 98,
+      "title": "Гладиатор",
+      "originalTitle": "Gladiator",
+      "releaseYear": 2000,
+      "rating": 8.2,
+      "overview": "Римский генерал Максимус становится гладиатором и добивается мести за убитую семью.",
+      "posterPath": "/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",
+      "trailerYoutubeId": "owK1qxDselE",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "боевик",
+        "драма",
+        "приключения"
+      ],
+      "backdrops": [
+        "/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg",
+        "/xJHokMbljvjADYdit5fK5VQsXEG.jpg"
+      ],
+      "cast": [
+        {
+          "id": 934,
+          "name": "Рассел Кроу",
+          "character": "Максимус",
+          "photo": "/u0n1Qa9KVl0g2b7l5J0d8K3s6m4.jpg",
+          "order": 0
+        },
+        {
+          "id": 73457,
+          "name": "Хоакин Феникс",
+          "character": "Коммод",
+          "photo": "/v6m4W0n1Qa9KVl0g2b7l5J0d8K3s.jpg",
+          "order": 1
+        },
+        {
+          "id": 935,
+          "name": "Конни Нильсен",
+          "character": "Луцилла",
+          "photo": "/person-935.jpg",
+          "order": 2
+        },
+        {
+          "id": 1405,
+          "name": "Оливер Рид",
+          "character": "Проксимо",
+          "photo": "/person-1405.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 578,
+            "name": "Ридли Скотт",
+            "photo": "/person-578.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 1406,
+            "name": "Дэвид Францони",
+            "job": "Screenplay"
+          },
+          {
+            "id": 1407,
+            "name": "Джон Логан",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1408,
+            "name": "Дуглас Уик",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 947,
+            "name": "Ханс Циммер",
+            "job": "Original Music Composer"
+          },
+          {
+            "id": 1409,
+            "name": "Лиза Джеррард",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1410,
+            "name": "Джон Мэтисон",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 597,
+      "title": "Титаник",
+      "originalTitle": "Titanic",
+      "releaseYear": 1997,
+      "rating": 7.9,
+      "overview": "Юная аристократка и бедный художник влюбляются на борту «Титаника» в ночь его трагического крушения.",
+      "posterPath": "/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+      "trailerYoutubeId": "2e-eXJ6HgkQ",
+      "collectionId": null,
+      "collectionName": null,
+      "genres": [
+        "драма",
+        "мелодрама",
+        "история"
+      ],
+      "backdrops": [
+        "/sCzcYW9h55WctqY2p5mNl5m5m5m.jpg",
+        "/xJHokMbljvjADYdit5fK5VQsXEG.jpg"
+      ],
+      "cast": [
+        {
+          "id": 6193,
+          "name": "Леонардо ДиКаприо",
+          "character": "Джек Доусон",
+          "photo": "/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "order": 0
+        },
+        {
+          "id": 204,
+          "name": "Кейт Уинслет",
+          "character": "Роза Дьюитт Бьюкейтер",
+          "photo": "/y2b7l5J0d8K3s6m4W0n1Qa9KVl0g.jpg",
+          "order": 1
+        },
+        {
+          "id": 1411,
+          "name": "Билли Зейн",
+          "character": "Кэл Хокли",
+          "photo": "/person-1411.jpg",
+          "order": 2
+        },
+        {
+          "id": 1412,
+          "name": "Кэти Бейтс",
+          "character": "Молли Браун",
+          "photo": "/person-1412.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 2710,
+            "name": "Джеймс Кэмерон",
+            "photo": "/x9KVl0g2b7l5J0d8K3s6m4W0n1Qa.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 2710,
+            "name": "Джеймс Кэмерон",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1413,
+            "name": "Джон Ландау",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1414,
+            "name": "Джеймс Хорнер",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1415,
+            "name": "Рассел Карпентер",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 19995,
+      "title": "Аватар",
+      "originalTitle": "Avatar",
+      "releaseYear": 2009,
+      "rating": 7.6,
+      "overview": "Бывший морпех попадает на Пандору, где становится частью народа на'ви и встаёт на защиту их мира.",
+      "posterPath": "/kyeqWdyUXW608qlYkRqosgbbJyK.jpg",
+      "trailerYoutubeId": "5PSNL1qE6VY",
+      "collectionId": 87096,
+      "collectionName": "Аватар",
+      "genres": [
+        "фантастика",
+        "боевик",
+        "приключения"
+      ],
+      "backdrops": [
+        "/vL5LR6WdxWPjLPFRLe133jXWsh5.jpg",
+        "/jYEW5xZkZk2WTrdbMGAPFuBqbDc.jpg"
+      ],
+      "cast": [
+        {
+          "id": 65731,
+          "name": "Сэм Уортингтон",
+          "character": "Джейк Салли",
+          "photo": "/person-65731.jpg",
+          "order": 0
+        },
+        {
+          "id": 8691,
+          "name": "Зои Салдана",
+          "character": "Нейтири",
+          "photo": "/w1Qa9KVl0g2b7l5J0d8K3s6m4W0n.jpg",
+          "order": 1
+        },
+        {
+          "id": 438,
+          "name": "Сигурни Уивер",
+          "character": "Грейс Огустин",
+          "photo": "/person-438.jpg",
+          "order": 2
+        },
+        {
+          "id": 1416,
+          "name": "Стивен Лэнг",
+          "character": "Полковник Куоритч",
+          "photo": "/person-1416.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 2710,
+            "name": "Джеймс Кэмерон",
+            "photo": "/x9KVl0g2b7l5J0d8K3s6m4W0n1Qa.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 2710,
+            "name": "Джеймс Кэмерон",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1413,
+            "name": "Джон Ландау",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1414,
+            "name": "Джеймс Хорнер",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1417,
+            "name": "Мауро Фиоре",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    },
+    {
+      "id": 76600,
+      "title": "Аватар: Путь воды",
+      "originalTitle": "Avatar: The Way of Water",
+      "releaseYear": 2022,
+      "rating": 7.6,
+      "overview": "Семья Салли ищет убежище в океанах Пандоры, когда на планету возвращается старая угроза.",
+      "posterPath": "/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+      "trailerYoutubeId": "d9MyW72ELq0",
+      "collectionId": 87096,
+      "collectionName": "Аватар",
+      "genres": [
+        "фантастика",
+        "боевик",
+        "приключения"
+      ],
+      "backdrops": [
+        "/s16H6tpK2utvwDtzZ8Qy4qm5Emw.jpg",
+        "/vL5LR6WdxWPjLPFRLe133jXWsh5.jpg"
+      ],
+      "cast": [
+        {
+          "id": 65731,
+          "name": "Сэм Уортингтон",
+          "character": "Джейк Салли",
+          "photo": "/person-65731.jpg",
+          "order": 0
+        },
+        {
+          "id": 8691,
+          "name": "Зои Салдана",
+          "character": "Нейтири",
+          "photo": "/w1Qa9KVl0g2b7l5J0d8K3s6m4W0n.jpg",
+          "order": 1
+        },
+        {
+          "id": 438,
+          "name": "Сигурни Уивер",
+          "character": "Грейс Огустин",
+          "photo": "/person-438.jpg",
+          "order": 2
+        },
+        {
+          "id": 204,
+          "name": "Кейт Уинслет",
+          "character": "Ронал",
+          "photo": "/y2b7l5J0d8K3s6m4W0n1Qa9KVl0g.jpg",
+          "order": 3
+        }
+      ],
+      "crew": {
+        "directors": [
+          {
+            "id": 2710,
+            "name": "Джеймс Кэмерон",
+            "photo": "/x9KVl0g2b7l5J0d8K3s6m4W0n1Qa.jpg"
+          }
+        ],
+        "writers": [
+          {
+            "id": 2710,
+            "name": "Джеймс Кэмерон",
+            "job": "Screenplay"
+          },
+          {
+            "id": 1418,
+            "name": "Рик Джаффа",
+            "job": "Screenplay"
+          },
+          {
+            "id": 1419,
+            "name": "Аманда Сильвер",
+            "job": "Screenplay"
+          }
+        ],
+        "producers": [
+          {
+            "id": 1413,
+            "name": "Джон Ландау",
+            "job": "Producer"
+          }
+        ],
+        "composers": [
+          {
+            "id": 1420,
+            "name": "Саймон Франглен",
+            "job": "Original Music Composer"
+          }
+        ],
+        "camera": [
+          {
+            "id": 1415,
+            "name": "Рассел Карпентер",
+            "job": "Director of Photography"
+          }
+        ]
+      }
+    }
+  ]
+}

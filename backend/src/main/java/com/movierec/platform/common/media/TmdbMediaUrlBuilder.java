@@ -1,6 +1,7 @@
 package com.movierec.platform.common.media;
 
 import com.movierec.platform.integration.tmdb.TmdbProperties;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
@@ -16,6 +17,7 @@ public class TmdbMediaUrlBuilder {
 
     private final String imageBaseUrl;
 
+    @Autowired
     public TmdbMediaUrlBuilder(TmdbProperties properties) {
         this(properties.imageBaseUrl());
     }

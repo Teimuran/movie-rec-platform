@@ -1,5 +1,6 @@
 package com.movierec.platform.resilience;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -27,6 +28,7 @@ public class DailyQuotaManager {
     private final AtomicInteger usedToday = new AtomicInteger();
     private final AtomicReference<LocalDate> currentDay;
 
+    @Autowired
     public DailyQuotaManager(
             @Value("${app.quota.daily-limit:500}") int dailyLimit,
             @Value("${app.quota.online-limit:450}") int onlineLimit) {

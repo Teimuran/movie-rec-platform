@@ -7,6 +7,13 @@ import com.movierec.platform.catalog.exception.CollectionNotFoundException;
 import com.movierec.platform.catalog.exception.MovieNotFoundException;
 import com.movierec.platform.catalog.exception.PersonNotFoundException;
 import com.movierec.platform.common.api.ApiError;
+import com.movierec.platform.rooms.exception.DeckMovieMismatchException;
+import com.movierec.platform.rooms.exception.DuplicateVoteException;
+import com.movierec.platform.rooms.exception.InvalidRoomRequestException;
+import com.movierec.platform.rooms.exception.RoomAccessDeniedException;
+import com.movierec.platform.rooms.exception.RoomClosedException;
+import com.movierec.platform.rooms.exception.RoomFullException;
+import com.movierec.platform.rooms.exception.RoomNotFoundException;
 import com.movierec.platform.tracking.exception.InvalidOnboardingGenresException;
 import com.movierec.platform.tracking.exception.MovieNotInListException;
 import com.movierec.platform.user.UserNotFoundException;
@@ -114,6 +121,59 @@ public class GlobalExceptionHandler {
         ApiError body = ApiError.of(HttpStatus.NOT_FOUND, "COLLECTION_NOT_FOUND", ex.getMessage(),
                 request.getRequestURI());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    @ExceptionHandler(RoomNotFoundException.class)
+    public ResponseEntity<ApiError> handleRoomNotFound(RoomNotFoundException ex, HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.NOT_FOUND, "ROOM_NOT_FOUND", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    @ExceptionHandler(RoomClosedException.class)
+    public ResponseEntity<ApiError> handleRoomClosed(RoomClosedException ex, HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.GONE, "ROOM_CLOSED", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.GONE).body(body);
+    }
+
+    @ExceptionHandler(RoomFullException.class)
+    public ResponseEntity<ApiError> handleRoomFull(RoomFullException ex, HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.CONFLICT, "ROOM_FULL", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
+
+    @ExceptionHandler(RoomAccessDeniedException.class)
+    public ResponseEntity<ApiError> handleRoomAccessDenied(RoomAccessDeniedException ex,
+                                                           HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.FORBIDDEN, "ROOM_ACCESS_DENIED", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(body);
+    }
+
+    @ExceptionHandler(DuplicateVoteException.class)
+    public ResponseEntity<ApiError> handleDuplicateVote(DuplicateVoteException ex,
+                                                        HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.CONFLICT, "DUPLICATE_VOTE", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
+
+    @ExceptionHandler(DeckMovieMismatchException.class)
+    public ResponseEntity<ApiError> handleDeckMismatch(DeckMovieMismatchException ex,
+                                                       HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.BAD_REQUEST, "DECK_MOVIE_MISMATCH", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.badRequest().body(body);
+    }
+
+    @ExceptionHandler(InvalidRoomRequestException.class)
+    public ResponseEntity<ApiError> handleInvalidRoomRequest(InvalidRoomRequestException ex,
+                                                             HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.BAD_REQUEST, "INVALID_ROOM_REQUEST", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.badRequest().body(body);
     }
 
     @ExceptionHandler(UserNotFoundException.class)

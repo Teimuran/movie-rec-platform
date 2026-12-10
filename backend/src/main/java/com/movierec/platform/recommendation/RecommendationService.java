@@ -121,6 +121,14 @@ public class RecommendationService {
         result.add(toDto(movie, round4(normRating(movie.getRating())), reason));
     }
 
+    /**
+     * Public content score used by group Least Misery scoring. Returns the same
+     * normalized hybrid value used by the personalized recommendation feed.
+     */
+    public double contentScore(CachedMovie movie, TasteProfile profile) {
+        return score(movie, profile).score();
+    }
+
     private ScoredMovie score(CachedMovie movie, TasteProfile profile) {
         Set<String> movieGenres = normalizeGenres(movie.getGenres());
         Set<String> userGenres = profile.favoriteGenres();

@@ -37,4 +37,12 @@ public interface UserMovieInteractionRepository extends JpaRepository<UserMovieI
 
     @Query("SELECT i.movieId FROM UserMovieInteraction i WHERE i.userId = :userId")
     Set<Long> findInteractedMovieIdsByUserId(@Param("userId") UUID userId);
+
+    @Query("""
+            SELECT DISTINCT i.movieId
+            FROM UserMovieInteraction i
+            WHERE i.userId IN :userIds
+              AND i.status = com.movierec.platform.tracking.MovieListStatus.WATCHED
+            """)
+    Set<Long> findWatchedMovieIdsByUserIds(@Param("userIds") Collection<UUID> userIds);
 }

@@ -29,7 +29,7 @@ export function formatDepartment(value?: string | null): string {
     Costume: 'Костюмы',
     Visual: 'Визуальные эффекты',
   };
-  return value ? labels[value] ?? value : 'Кинематограф';
+  return value ? labels[value] ?? 'Кинематограф' : 'Кинематограф';
 }
 
 export function formatCrewRole(value?: string | null): string {
@@ -38,9 +38,16 @@ export function formatCrewRole(value?: string | null): string {
     Actor: 'Актёр',
     Writer: 'Сценарист',
     Screenplay: 'Сценарий',
+    Story: 'Сюжет',
     Producer: 'Продюсер',
+    'Executive Producer': 'Исполнительный продюсер',
     Composer: 'Композитор',
+    'Original Music Composer': 'Композитор',
+    'Director of Photography': 'Оператор-постановщик',
     Camera: 'Оператор',
+    Cinematography: 'Операторская работа',
+    Editor: 'Монтажёр',
+    'Casting Director': 'Кастинг-директор',
   };
-  return value ? labels[value] ?? value : 'Съёмочная группа';
+  return value ? labels[value] ?? 'Съёмочная группа' : 'Съёмочная группа';
 }

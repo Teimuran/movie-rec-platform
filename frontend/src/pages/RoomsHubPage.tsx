@@ -55,9 +55,10 @@ export default function RoomsHubPage() {
   const initialCollection = searchParams.get('collectionId');
 
   const [mode, setMode] = useState<DeckSource>(MODES.some((item) => item.value === initialMode) ? initialMode : 'ALGORITHMIC');
-  const [collectionId, setCollectionId] = useState<number>(
-    initialCollection ? Number(initialCollection) : FRANCHISES[0].id,
-  );
+  const [collectionId, setCollectionId] = useState<number>(() => {
+    const parsed = initialCollection ? Number(initialCollection) : Number.NaN;
+    return Number.isFinite(parsed) ? parsed : FRANCHISES[0].id;
+  });
   const [genres, setGenres] = useState<string[]>([]);
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
@@ -67,8 +68,9 @@ export default function RoomsHubPage() {
 
   useEffect(() => {
     if (initialMode === 'COLLECTION' && initialCollection) {
+      const parsed = Number(initialCollection);
       setMode('COLLECTION');
-      setCollectionId(Number(initialCollection));
+      setCollectionId(Number.isFinite(parsed) ? parsed : FRANCHISES[0].id);
     }
   }, [initialMode, initialCollection]);
 

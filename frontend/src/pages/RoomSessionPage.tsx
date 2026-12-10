@@ -146,7 +146,7 @@ export default function RoomSessionPage() {
         return;
       }
       const target = event.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(target.tagName)) {
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) {
         return;
       }
       if (event.key === 'ArrowRight') {
@@ -229,6 +229,18 @@ export default function RoomSessionPage() {
               : 'Комната истекла'}
         </span>
       </div>
+
+      {error && (
+        <div
+          role="alert"
+          className="mt-5 flex flex-col gap-3 rounded-2xl border border-rose-400/25 bg-rose-400/10 px-4 py-3 text-sm text-rose-100 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <span>{error}</span>
+          <Link to="/rooms" className="font-medium text-white underline-offset-4 hover:underline">
+            Вернуться к комнатам
+          </Link>
+        </div>
+      )}
 
       <section className="mt-5 rounded-3xl border border-white/10 bg-cinema-panel/80 p-5 shadow-xl sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">

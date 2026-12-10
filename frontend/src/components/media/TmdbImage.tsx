@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Film } from 'lucide-react';
 
 export type TmdbImageSize =
@@ -64,6 +64,10 @@ export default function TmdbImage({
   const [failed, setFailed] = useState(false);
   const url = useMemo(() => src || tmdbUrl(path, size), [src, path, size]);
   const fallbackTitle = title || alt || 'Кино';
+
+  useEffect(() => {
+    setFailed(false);
+  }, [url]);
 
   if (!url || failed) {
     return (

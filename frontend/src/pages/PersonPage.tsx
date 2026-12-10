@@ -10,7 +10,7 @@ import MovieCard from '../components/catalog/MovieCard';
 import TmdbImage from '../components/media/TmdbImage';
 import { useAuth } from '../context/AuthContext';
 import type { PersonDetails, PersonMovie } from '../types/api';
-import { formatDate, formatDepartment } from '../utils/format';
+import { formatCrewRole, formatDate, formatDepartment } from '../utils/format';
 
 export default function PersonPage() {
   const { id } = useParams<{ id: string }>();
@@ -107,7 +107,6 @@ export default function PersonPage() {
             <div className="mx-auto w-64 overflow-hidden rounded-3xl border border-white/10 bg-cinema-soft shadow-2xl sm:w-72 lg:mx-0 lg:w-full">
               <div className="aspect-[3/4]">
                 <TmdbImage
-                  path={person.photoUrl?.split('/').slice(-2).join('/') ?? null}
                   src={person.photoUrl}
                   size="profileLarge"
                   alt={`Фото: ${person.name}`}
@@ -157,7 +156,7 @@ export default function PersonPage() {
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-white">{movie.title}</p>
                     <p className="mt-1 text-xs text-cinema-muted">
-                      {movie.releaseYear ?? 'Год не указан'} · {movie.role}
+                      {movie.releaseYear ?? 'Год не указан'} · {formatCrewRole(movie.role)}
                     </p>
                   </div>
                   <ArrowLeft className="h-4 w-4 rotate-180 text-cinema-amber" />

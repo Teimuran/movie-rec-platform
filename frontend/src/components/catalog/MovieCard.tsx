@@ -4,6 +4,7 @@ import { Sparkles, Star, UserRound } from 'lucide-react';
 import type { MovieListStatus } from '../../types/api';
 import TmdbImage from '../media/TmdbImage';
 import StatusBadge from '../common/StatusBadge';
+import { formatCrewRole } from '../../utils/format';
 
 export interface MovieCardModel {
   id: number;
@@ -70,7 +71,7 @@ export default function MovieCard({
         )}
         {role && (
           <span className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] text-white/80 backdrop-blur">
-            {role}
+            {formatCrewRole(role)}
           </span>
         )}
       </Link>
@@ -89,7 +90,7 @@ export default function MovieCard({
           </div>
           {scorePercent != null && (
             <span className="shrink-0 rounded-lg border border-cinema-amber/30 bg-cinema-amber/10 px-2 py-1 text-[11px] font-semibold text-cinema-amber">
-              {scorePercent}%
+              Совпадение {scorePercent}%
             </span>
           )}
         </div>

@@ -2,6 +2,13 @@ spring:
   application:
     name: movie-rec-platform
 
+  # Optional local overrides (ignored by Git). Useful on hosts where 5432 is
+  # occupied and Docker PostgreSQL is published on another port.
+  config:
+    import:
+      - optional:file:.env.local[.properties]
+      - optional:file:../.env.local[.properties]
+
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/movie_rec}
     username: ${SPRING_DATASOURCE_USERNAME:movie_rec}
@@ -86,6 +93,7 @@ app:
     online-limit: ${KP_ONLINE_LIMIT:450}
   catalog:
     seed-enabled: ${CATALOG_SEED_ENABLED:true}
+    refresh-on-startup: ${CATALOG_REFRESH_ON_STARTUP:false}
 
 resilience4j:
   circuitbreaker:

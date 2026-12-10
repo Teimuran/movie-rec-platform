@@ -341,6 +341,7 @@ export default function HomePage() {
                     movie={movie}
                     matchScore={movie.matchScore}
                     matchReason={movie.matchReason}
+                    coldStartBadge={recommendations.coldStart}
                   />
                 ))}
               </div>

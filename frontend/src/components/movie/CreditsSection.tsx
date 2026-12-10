@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Camera, Clapperboard, Music2, PenLine, Users, Wrench } from 'lucide-react';
 import type { CastMemberPreview, CrewMember, Director, MovieCredits } from '../../types/api';
+import { formatCrewRole } from '../../utils/format';
 import TmdbImage from '../media/TmdbImage';
 
 function crewJob(person: CrewMember | Director): string {
-  return 'job' in person ? person.job : 'Режиссёр';
+  return formatCrewRole('job' in person ? person.job : 'Director');
 }
 
 function crewPhoto(person: CrewMember | Director): string | null {

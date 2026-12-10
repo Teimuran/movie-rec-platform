@@ -40,4 +40,16 @@ public class CatalogL1Cache {
             cache.evict(key);
         }
     }
+
+    /**
+     * Clears every configured L1 cache after a batch catalog refresh.
+     */
+    public void clearAll() {
+        for (String cacheName : cacheManager.getCacheNames()) {
+            Cache cache = cacheManager.getCache(cacheName);
+            if (cache != null) {
+                cache.clear();
+            }
+        }
+    }
 }

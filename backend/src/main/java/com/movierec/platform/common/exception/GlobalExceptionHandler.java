@@ -7,6 +7,9 @@ import com.movierec.platform.catalog.exception.CollectionNotFoundException;
 import com.movierec.platform.catalog.exception.MovieNotFoundException;
 import com.movierec.platform.catalog.exception.PersonNotFoundException;
 import com.movierec.platform.common.api.ApiError;
+import com.movierec.platform.tracking.exception.InvalidOnboardingGenresException;
+import com.movierec.platform.tracking.exception.MovieNotInListException;
+import com.movierec.platform.user.UserNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
@@ -109,6 +112,29 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleCollectionNotFound(CollectionNotFoundException ex,
                                                              HttpServletRequest request) {
         ApiError body = ApiError.of(HttpStatus.NOT_FOUND, "COLLECTION_NOT_FOUND", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ApiError> handleUserNotFound(UserNotFoundException ex, HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    @ExceptionHandler(InvalidOnboardingGenresException.class)
+    public ResponseEntity<ApiError> handleInvalidGenres(InvalidOnboardingGenresException ex,
+                                                        HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.BAD_REQUEST, "INVALID_GENRES", ex.getMessage(),
+                request.getRequestURI());
+        return ResponseEntity.badRequest().body(body);
+    }
+
+    @ExceptionHandler(MovieNotInListException.class)
+    public ResponseEntity<ApiError> handleMovieNotInList(MovieNotInListException ex,
+                                                         HttpServletRequest request) {
+        ApiError body = ApiError.of(HttpStatus.NOT_FOUND, "MOVIE_NOT_IN_LIST", ex.getMessage(),
                 request.getRequestURI());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
     }

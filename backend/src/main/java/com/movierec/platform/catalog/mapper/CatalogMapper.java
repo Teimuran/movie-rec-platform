@@ -81,7 +81,7 @@ public class CatalogMapper {
         return new CollectionDto(id, name, summaries);
     }
 
-    public PersonMovieDto toPersonMovie(PersonFilmographyProjection movie, String userStatus) {
+    public PersonMovieDto toPersonMovie(PersonFilmographyProjection movie, String userStatus, Short userRating) {
         return new PersonMovieDto(
                 movie.getMovieId(),
                 movie.getTitle(),
@@ -90,6 +90,7 @@ public class CatalogMapper {
                 movie.getRating(),
                 mediaUrlBuilder.poster(movie.getPosterPath()),
                 movie.getRole(),
-                userStatus);
+                userStatus,
+                userRating);
     }
 }

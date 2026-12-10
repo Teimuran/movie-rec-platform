@@ -64,7 +64,7 @@ public class User {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "preferred_genres", nullable = false, columnDefinition = "jsonb")
     @Builder.Default
-    private List<Long> preferredGenres = new ArrayList<>();
+    private List<String> preferredGenres = new ArrayList<>();
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

@@ -10,6 +10,7 @@ public record PersonMovieDto(
         BigDecimal rating,
         String posterUrl,
         String role,
-        String userStatus
+        String userStatus,
+        Short userRating
 ) {
 }

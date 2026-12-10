@@ -150,6 +150,25 @@ public class MovieCatalogService {
         throw new MovieNotFoundException(movieId);
     }
 
+    /**
+     * Force-refreshes a cached movie from TMDB. Used by the controlled startup
+     * refresher to replace stale seed metadata and images.
+     */
+    public MovieDetailsDto refreshMovie(long movieId) {
+        if (!tmdbClient.isConfigured()) {
+            throw new IllegalStateException("TMDB API key is not configured");
+        }
+        Optional<ExternalMovieBundle> bundle = tmdbClient.fetchMovie(movieId);
+        if (bundle.isEmpty()) {
+            throw new MovieNotFoundException(movieId);
+        }
+
+        CachedMovie movie = movieRepository.save(bundle.get().movie());
+        creditRepository.save(bundle.get().credit());
+        l1Cache.clearAll();
+        return mapper.toDetails(movie);
+    }
+
     public MovieCreditsDto getCredits(long movieId) {
         Optional<MovieCredit> local = creditRepository.findById(movieId);
         if (local.isPresent()) {

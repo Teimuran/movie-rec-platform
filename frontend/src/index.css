@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-cinema-ink text-slate-100 font-sans;
+  background-image:
+    radial-gradient(circle at 15% -5%, rgba(245, 185, 66, 0.12), transparent 30%),
+    radial-gradient(circle at 100% 0%, rgba(138, 180, 255, 0.1), transparent 28%),
+    linear-gradient(180deg, #090b10 0%, #0b0f17 55%, #090b10 100%);
+}
+
+::selection {
+  background: rgba(245, 185, 66, 0.35);
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-3xl border border-white/10 bg-cinema-panel/80 shadow-2xl backdrop-blur;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-cinema-amber px-4 py-2.5 text-sm font-semibold text-cinema-ink transition hover:bg-cinema-ember focus:outline-none focus:ring-2 focus:ring-cinema-amber/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-cinema-amber/50 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-cinema-amber/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm text-cinema-muted transition hover:bg-white/5 hover:text-white;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-white/15 bg-cinema-ink/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cinema-amber/60 focus:outline-none focus:ring-2 focus:ring-cinema-amber/20;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-cinema-amber;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold tracking-tight text-white sm:text-3xl;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(245, 185, 66, 0.35) transparent;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+@keyframes swipe-left {
+  to {
+    opacity: 0;
+    transform: translateX(-60px) rotate(-2deg);
+  }
+}
+
+@keyframes swipe-right {
+  to {
+    opacity: 0;
+    transform: translateX(60px) rotate(2deg);
+  }
+}

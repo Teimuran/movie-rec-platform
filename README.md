@@ -9,7 +9,7 @@
 
 ```
 backend/    Spring Boot 3 / Java 21, REST API (Maven)
-frontend/   React + TypeScript + Vite SPA (заготовка, этап 2+)
+frontend/   React 18 + TypeScript + Vite + Tailwind CSS SPA
 deploy/     Конфигурация Docker/Nginx для сетевого развёртывания
 docker-compose.yml   PostgreSQL 16 в сети movie-net
 .env.example         Шаблон переменных окружения
@@ -19,6 +19,7 @@ docker-compose.yml   PostgreSQL 16 в сети movie-net
 
 - Java 21
 - Maven 3.9+
+- Node.js 20+ и npm 10+ (для фронтенда)
 - Docker и Docker Compose (для PostgreSQL и интеграционных тестов)
 
 ## Быстрый запуск
@@ -30,6 +31,17 @@ docker compose up -d postgres
 cd backend
 mvn spring-boot:run
 ```
+
+Во втором терминале запустите фронтенд:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+SPA откроется на `http://localhost:5173`; Vite проксирует `/api` на
+`http://localhost:8080`.
 
 API доступен по адресу `http://localhost:8080`. Flyway создаёт схему при первом
 запуске, Hibernate работает в режиме `validate` и не изменяет структуру БД.
@@ -76,10 +88,34 @@ SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5433/movie_rec mvn spring-boot
 | `KP_DAILY_LIMIT` | Общий дневной лимит Kinopoisk | `500` |
 | `KP_ONLINE_LIMIT` | Лимит онлайн-запросов Kinopoisk | `450` |
 | `CATALOG_SEED_ENABLED` | Заполнять пустой каталог русским сидом | `true` |
+| `CATALOG_REFRESH_ON_STARTUP` | Разово обновить кэш фильмов из TMDB при старте | `false` |
 
 Секрет JWT можно сгенерировать командой `openssl rand -base64 48`. Значение по
 умолчанию предназначено только для локальной разработки и должно быть заменено
 во всех развёрнутых окружениях.
+
+Для локальных переопределений без экспорта переменных создайте `.env.local` в
+корне проекта — Spring Boot подхватит его автоматически (файл исключён из Git):
+
+```bash
+cat > .env.local <<'EOF'
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5433/movie_rec
+TMDB_API_KEY=ваш_ключ_tmdb
+KP_API_KEY=ваш_ключ_kinopoisk
+EOF
+```
+
+Без `TMDB_API_KEY`/`KP_API_KEY` приложение работает в локальном режиме: поиск
+идёт по PostgreSQL и возвращает `X-Degraded-Mode: true`. Это не ошибка —
+внешний каталог просто не сконфигурирован. После добавления ключа перезапустите
+backend. В URL кириллицу нужно передавать в percent-encoded виде; браузер и
+фронтенд делают это автоматически, а для `curl` используйте `--data-urlencode`.
+
+> `docker compose` читает корневой `.env`, а Spring Boot — `.env.local`.
+> Ключи `TMDB_API_KEY` и `KP_API_KEY` для локального запуска backend добавляйте
+> именно в `.env.local`, затем перезапустите `mvn spring-boot:run`. Если ранее
+> был показан баннер деградации, перезагрузите страницу после перезапуска
+> backend.
 
 ## Реализованные эндпоинты
 
@@ -147,7 +183,10 @@ JWT-фильтром и предназначен для отдельного э�
 Примеры:
 
 ```bash
-curl 'http://localhost:8080/api/v1/movies/search?query=Интерстеллар&page=0&size=10'
+curl -G 'http://localhost:8080/api/v1/movies/search' \
+  --data-urlencode 'query=Интерстеллар' \
+  --data 'page=0' \
+  --data 'size=10'
 curl 'http://localhost:8080/api/v1/movies/top?limit=5'
 curl 'http://localhost:8080/api/v1/movies/157336'
 curl 'http://localhost:8080/api/v1/movies/157336/credits'
@@ -182,6 +221,25 @@ curl 'http://localhost:8080/api/v1/persons/525/movies' \
   - `X-Degraded-Message` — URL-encoded русское пояснение.
 
 CORS открывает оба заголовка браузерному клиенту.
+
+#### Обновление устаревших данных каталога
+
+Топ-250 и подборки читают L2-кэш PostgreSQL (`cached_movies`). Если постеры,
+рейтинги или титры устарели, выполните разовый refresh из TMDB:
+
+```bash
+# в .env.local
+CATALOG_REFRESH_ON_STARTUP=true
+
+cd backend
+mvn spring-boot:run
+```
+
+В логе появится `Catalog refresh finished: ... movies updated from TMDB and L1
+cleared`. После успешного обновления верните `CATALOG_REFRESH_ON_STARTUP=false`,
+чтобы не расходовать лимит TMDB при каждом перезапуске. Refresh обновляет
+`cached_movies`, `movie_credits`, русский FTS-вектор и очищает Caffeine L1.
+Для работы нужен `TMDB_API_KEY`.
 
 ### Личные списки, онбординг и отзывы
 
@@ -375,6 +433,37 @@ curl -X POST http://localhost:8080/api/v1/rooms/K7B2/vote \
 месяца, плюс резервная секция `session_votes_default`. Это позволяет удалять
 устаревшие данные мгновенным `DROP TABLE` и поддерживать 90-дневное хранение.
 
+## Frontend
+
+Клиент находится в `frontend/` и полностью написан на русском языке.
+
+- **Стек:** React 18, TypeScript, Vite, Tailwind CSS, React Router, Lucide,
+  Vitest и Testing Library.
+- **Маршруты:**
+  - `/` — рекомендации, живой поиск, Top-250 и франшизы;
+  - `/movies/:id` — карточка фильма, трейлер, кадры, актёры, отзывы и личный
+    трекинг;
+  - `/persons/:id` — профиль персоны и фильмография со статусами;
+  - `/collections/:id` — франшиза и создание комнаты по ней;
+  - `/lists` — «Буду смотреть», «Просмотрено» и «Любимое»;
+  - `/rooms` и `/rooms/:code` — создание комнаты, PIN-вход, свайп-колода и
+    экран совпадения;
+  - `/login`, `/register` — аутентификация и онбординг жанров.
+- **API:** `VITE_API_BASE_URL` по умолчанию равен `/api/v1`. В разработке
+  используется Vite proxy `/api` → `http://localhost:8080`; в production тот же
+  путь обслуживает Nginx.
+- **Zero-Proxy Media:** постеры `w500`, кадры `w780`/`original` и профили
+  `w185`/`w300`/`h632` загружаются напрямую с `image.tmdb.org`; трейлеры — через
+  `https://www.youtube.com/embed/{id}`. При ошибке CDN показывается стильный
+  русский плейсхолдер.
+- **Деградация:** клиент читает `X-Degraded-Mode` и показывает баннер
+  «Внешний каталог временно недоступен. Поиск работает по ранее сохраненным
+  фильмам системы».
+- **Комнаты:** состояние опрашивается каждые 2,5 секунды; поддерживаются кнопки
+  «Нравится»/«Пропустить» и клавиши `←`/`→`.
+
+Подробности — в `frontend/README.md`.
+
 ## Тесты
 
 ```bash
@@ -382,10 +471,19 @@ cd backend
 mvn test
 ```
 
-Набор включает модульные тесты (JWT, сервис аутентификации, квоты, клиенты) и
-интеграционные тесты на реальном `postgres:16-alpine` через Testcontainers:
-миграции Flyway, русский GIN FTS, секционирование, все эндпоинты каталога и
-деградированный режим. Для интеграционных тестов Docker должен быть запущен.
+Набор включает модульные тесты (JWT, сервис аутентификации, квоты, клиенты,
+рекомендации, колоды) и интеграционные тесты на реальном
+`postgres:16-alpine` через Testcontainers: миграции Flyway, русский GIN FTS,
+секционирование, все эндпоинты каталога, трекинг, комнаты и деградированный
+режим. Для интеграционных тестов Docker должен быть запущен.
+
+Фронтенд:
+
+```bash
+cd frontend
+npm test
+npm run build
+```
 
 ## Архитектура Zero-Proxy Media
 

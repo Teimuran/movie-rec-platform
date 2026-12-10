@@ -40,7 +40,7 @@ public class SessionVotePartitionManager {
         }
     }
 
-    @Scheduled(cron = "0 15 3 * * *")
+    @Scheduled(cron = "0 15 3 * * *", zone = "UTC")
     public void scheduledMaintenance() {
         try {
             ensurePartitions();

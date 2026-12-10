@@ -100,7 +100,7 @@ public class RoomSessionService {
         return toRoomResponse(room);
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = RoomClosedException.class)
     public RoomResponse joinRoom(UUID userId, String code) {
         RoomSession room = findRoom(code);
         refreshExpiration(room);
@@ -201,7 +201,7 @@ public class RoomSessionService {
                 cards);
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = RoomClosedException.class)
     public VoteResponse vote(UUID userId, String code, VoteRequest request) {
         RoomSession room = findRoom(code);
         refreshExpiration(room);

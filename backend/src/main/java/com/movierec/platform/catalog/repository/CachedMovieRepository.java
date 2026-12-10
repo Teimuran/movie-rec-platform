@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -38,6 +39,8 @@ public interface CachedMovieRepository extends JpaRepository<CachedMovie, Long> 
     Page<CachedMovie> searchByRussianFts(@Param("query") String query, Pageable pageable);
 
     List<CachedMovie> findAllByOrderByRatingDesc(Pageable pageable);
+
+    List<CachedMovie> findByIdNotIn(Collection<Long> excludedIds);
 
     List<CachedMovie> findByCollectionIdOrderByReleaseYearAsc(Long collectionId);
 

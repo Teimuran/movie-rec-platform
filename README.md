@@ -183,15 +183,108 @@ curl 'http://localhost:8080/api/v1/persons/525/movies' \
 
 CORS открывает оба заголовка браузерному клиенту.
 
+### Личные списки, онбординг и отзывы
+
+Все маршруты ниже требуют JWT, кроме публичного чтения отзывов.
+
+| Метод и путь | Назначение |
+|---|---|
+| `GET /api/v1/users/me/lists?status=FAVORITE` | Списки пользователя; фильтр по статусу необязателен |
+| `POST /api/v1/users/me/lists` | Создать или обновить запись в списке (`201 Created`) |
+| `DELETE /api/v1/users/me/lists/{movieId}` | Удалить фильм из списка (`204 No Content`) |
+| `GET /api/v1/users/me/onboarding-genres` | Получить любимые жанры |
+| `PUT /api/v1/users/me/onboarding-genres` | Сохранить любимые жанры для холодного старта |
+| `GET /api/v1/movies/{id}/reviews` | Публичный список отзывов |
+| `POST /api/v1/movies/{id}/reviews` | Создать подробный отзыв (`201 Created`) |
+
+Поддерживаются три системных статуса: `WATCHED` («Просмотрено»),
+`WATCHING_LATER` («Буду смотреть») и `FAVORITE` («Любимое»). Пара
+`(user_id, movie_id)` уникальна: повторный `POST` обновляет существующую запись,
+а не создаёт дубль.
+
+```bash
+curl -X POST http://localhost:8080/api/v1/users/me/lists \
+  -H "Authorization: Bearer <accessToken>" \
+  -H 'Content-Type: application/json' \
+  -d '{
+        "movieId": 157336,
+        "status": "WATCHED",
+        "rating": 10,
+        "review": "Шедевр научной фантастики, пересматриваю каждый год!"
+      }'
+```
+
+Ответ содержит `interactionId`, `movieId`, название, постер, глобальный рейтинг,
+жанры, режиссёра, `status`, русский `statusLabel`, `userRating`, `review` и
+`updatedAt`. Непустая заметка синхронизируется в `movie_reviews`, поэтому
+публичные отзывы остаются актуальными.
+
+Онбординг нормализует жанры к нижнему регистру и сохраняет их в JSONB:
+
+```bash
+curl -X PUT http://localhost:8080/api/v1/users/me/onboarding-genres \
+  -H "Authorization: Bearer <accessToken>" \
+  -H 'Content-Type: application/json' \
+  -d '{"preferredGenres":["фантастика","триллер","драма"]}'
+```
+
+```json
+{
+  "preferredGenres": ["фантастика", "триллер", "драма"],
+  "message": "Любимые жанры успешно сохранены"
+}
+```
+
+Для авторизованного пользователя фильмография персоны дополняется текущими
+`userStatus` и `userRating`; анонимные запросы этих полей не содержат.
+
+### Рекомендации
+
+`GET /api/v1/movies/recommendations?limit=20` требует JWT, лимит — от 1 до 50.
+Фильмы, с которыми пользователь уже взаимодействовал в любом статусе, исключаются.
+Внешние HTTP-вызовы не выполняются: рекомендации считаются детерминированно по
+локальному каталогу PostgreSQL.
+
+Вкус извлекается **неявно**, без ручных подписок на режиссёров или актёров:
+
+- положительные взаимодействия: `rating >= 8` или `status = FAVORITE`;
+- жанры онбординга из `users.preferred_genres`;
+- любимые режиссёры и до пяти ведущих актёров из позитивных фильмов.
+
+Формула:
+
+$$
+\text{Score}(M) = 0.40 \cdot \text{Jaccard}(G_U, G_M)
++ 0.25 \cdot \text{DirectorMatch}
++ 0.15 \cdot \min(1, |A_U \cap A_M| / 2)
++ 0.20 \cdot \text{NormRating}(M)
+$$
+
+`matchScore` округляется до 4 знаков, а `matchReason` объясняет выбор по-русски,
+например: «Любимый режиссёр: Кристофер Нолан • Совпадение по жанрам: фантастика,
+драма».
+
+Для нового пользователя без позитивных взаимодействий и жанров онбординга
+включается холодный старт: сначала до 10 шедевров с рейтингом `>= 8.0`, затем
+высокооценённые новинки. В ответе выставляется `coldStart: true`, а карточки
+получают причины «Шедевр мирового кино (Топ рейтинга)» и «Высокооценённая
+новинка».
+
+```bash
+curl 'http://localhost:8080/api/v1/movies/recommendations?limit=10' \
+  -H "Authorization: Bearer <accessToken>"
+```
+
 ## Безопасность
 
 - Полностью stateless: `SessionCreationPolicy.STATELESS`, без HTTP-сессий и CSRF.
 - Пароли хранятся только в виде BCrypt-хэшей (cost 12) и никогда не сериализуются.
 - JWT подписываются HMAC-SHA256 секретом не короче 256 бит.
 - Публичные маршруты: `/api/v1/auth/**`, `/actuator/health` и `GET`-запросы
-  `/api/v1/movies/**`, `/api/v1/collections/**`, `/api/v1/persons/**`.
-- Защищённые маршруты: `/api/v1/users/**`, `/api/v1/rooms/**` и
-  `GET /api/v1/movies/recommendations`.
+  `/api/v1/movies/**` (включая отзывы), `/api/v1/collections/**`,
+  `/api/v1/persons/**`.
+- Защищённые маршруты: `/api/v1/users/**`, `/api/v1/rooms/**`,
+  `GET /api/v1/movies/recommendations` и `POST /api/v1/movies/{id}/reviews`.
 - Ошибки безопасности и валидации возвращаются в едином JSON-формате.
 - Все сообщения API, предназначенные пользователю, написаны на русском языке.
 

@@ -99,6 +99,9 @@ public class PersonService {
         }
 
         List<Long> movieIds = base.data().stream().map(PersonMovieDto::id).toList();
+        if (movieIds.isEmpty()) {
+            return base;
+        }
         Map<Long, UserMovieInteraction> interactions = interactionRepository
                 .findByUserIdAndMovieIdIn(authenticatedUserId, movieIds)
                 .stream()

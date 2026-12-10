@@ -13,16 +13,18 @@ import com.movierec.platform.config.CacheConfig;
 import com.movierec.platform.integration.model.ExternalFilmographyItem;
 import com.movierec.platform.integration.model.ExternalPerson;
 import com.movierec.platform.integration.tmdb.TmdbClient;
+import com.movierec.platform.tracking.UserMovieInteraction;
+import com.movierec.platform.tracking.UserMovieInteractionRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * Person profiles and filmography. TMDB is the primary source when configured;
@@ -42,7 +44,7 @@ public class PersonService {
     private final TmdbClient tmdbClient;
     private final LocalPersonRegistry personRegistry;
     private final TmdbMediaUrlBuilder mediaUrlBuilder;
-    private final JdbcTemplate jdbcTemplate;
+    private final UserMovieInteractionRepository interactionRepository;
 
     public ServiceResult<PersonDetailsDto> getPerson(long personId) {
         Optional<ServiceResult<PersonDetailsDto>> cached = l1Cache.get(CacheConfig.PERSONS, personId);
@@ -96,17 +98,27 @@ public class PersonService {
             return base;
         }
 
-        Map<Long, String> statuses = userStatuses(authenticatedUserId);
-        if (statuses.isEmpty()) {
+        List<Long> movieIds = base.data().stream().map(PersonMovieDto::id).toList();
+        if (movieIds.isEmpty()) {
+            return base;
+        }
+        Map<Long, UserMovieInteraction> interactions = interactionRepository
+                .findByUserIdAndMovieIdIn(authenticatedUserId, movieIds)
+                .stream()
+                .collect(Collectors.toMap(UserMovieInteraction::getMovieId, Function.identity(), (first, ignored) -> first));
+        if (interactions.isEmpty()) {
             return base;
         }
 
         List<PersonMovieDto> enriched = base.data().stream()
-                .map(movie -> statuses.containsKey(movie.id())
-                        ? new PersonMovieDto(movie.id(), movie.title(), movie.originalTitle(),
-                        movie.releaseYear(), movie.rating(), movie.posterUrl(), movie.role(),
-                        statuses.get(movie.id()))
-                        : movie)
+                .map(movie -> {
+                    UserMovieInteraction interaction = interactions.get(movie.id());
+                    return interaction == null
+                            ? movie
+                            : new PersonMovieDto(movie.id(), movie.title(), movie.originalTitle(),
+                            movie.releaseYear(), movie.rating(), movie.posterUrl(), movie.role(),
+                            interaction.getStatus().name(), interaction.getRating());
+                })
                 .toList();
         return new ServiceResult<>(enriched, base.degraded(), base.message());
     }
@@ -141,7 +153,7 @@ public class PersonService {
         }
 
         List<PersonMovieDto> movies = filmography.stream()
-                .map(movie -> mapper.toPersonMovie(movie, null))
+                .map(movie -> mapper.toPersonMovie(movie, null, null))
                 .toList();
         ServiceResult<List<PersonMovieDto>> result = ServiceResult.degraded(movies);
         l1Cache.put(CacheConfig.PERSON_MOVIES, personId, result);
@@ -173,16 +185,7 @@ public class PersonService {
                 movie.rating(),
                 mediaUrlBuilder.poster(movie.posterPath()),
                 movie.role(),
+                null,
                 null);
-    }
-
-    private Map<Long, String> userStatuses(UUID userId) {
-        Map<Long, String> statuses = new HashMap<>();
-        List<Map<String, Object>> rows = jdbcTemplate.queryForList(
-                "SELECT movie_id, status FROM user_movie_interactions WHERE user_id = ?", userId);
-        for (Map<String, Object> row : rows) {
-            statuses.put(((Number) row.get("movie_id")).longValue(), (String) row.get("status"));
-        }
-        return statuses;
     }
 }

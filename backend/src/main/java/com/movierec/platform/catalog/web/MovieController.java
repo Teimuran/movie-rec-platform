@@ -6,6 +6,9 @@ import com.movierec.platform.catalog.dto.MovieImagesDto;
 import com.movierec.platform.catalog.dto.MovieSummaryDto;
 import com.movierec.platform.catalog.dto.PagedResponse;
 import com.movierec.platform.catalog.service.MovieCatalogService;
+import com.movierec.platform.recommendation.RecommendationService;
+import com.movierec.platform.recommendation.dto.RecommendationResponse;
+import com.movierec.platform.security.CustomUserPrincipal;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -13,6 +16,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,6 +33,7 @@ import java.util.List;
 public class MovieController {
 
     private final MovieCatalogService catalogService;
+    private final RecommendationService recommendationService;
 
     @GetMapping("/search")
     public ResponseEntity<PagedResponse<MovieSummaryDto>> search(
@@ -44,6 +49,16 @@ public class MovieController {
             @Max(value = 50, message = "Размер страницы не должен превышать 50")
             int size) {
         return DegradedModeHeaders.ok(catalogService.search(query, page, size));
+    }
+
+    @GetMapping("/recommendations")
+    public ResponseEntity<RecommendationResponse> recommendations(
+            @AuthenticationPrincipal CustomUserPrincipal principal,
+            @RequestParam(defaultValue = "20")
+            @Min(value = 1, message = "Лимит должен быть не меньше 1")
+            @Max(value = 50, message = "Лимит не должен превышать 50")
+            int limit) {
+        return ResponseEntity.ok(recommendationService.recommend(principal.getId(), limit));
     }
 
     @GetMapping("/top")

@@ -227,7 +227,9 @@ class AuthIntegrationTest extends AbstractPostgresIntegrationTest {
         JsonNode tokens = register("recommendations@example.com", "password123", "Recs");
         mockMvc.perform(get("/api/v1/movies/recommendations")
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + tokens.get("accessToken").asText()))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.coldStart").value(true))
+                .andExpect(jsonPath("$.recommendations").isArray());
     }
 
     @Test

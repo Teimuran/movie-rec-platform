@@ -97,6 +97,7 @@ public class CatalogDataSeeder implements ApplicationRunner {
                 .overview(seed.overview())
                 .releaseYear(seed.releaseYear())
                 .rating(seed.rating())
+                .ageRating(seed.ageRating())
                 .posterPath(seed.posterPath())
                 .director(director)
                 .collectionId(seed.collectionId())

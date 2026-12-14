@@ -33,6 +33,11 @@ class TmdbDtosTest {
                   },
                   "videos": {
                     "results": [{"key": "zSWdZVtXT7E", "site": "YouTube", "type": "Trailer", "official": true, "iso_639_1": "ru"}]
+                  },
+                  "release_dates": {
+                    "results": [
+                      {"iso_3166_1": "RU", "release_dates": [{"certification": "16+", "type": 3}]}
+                    ]
                   }
                 }
                 """;
@@ -46,6 +51,9 @@ class TmdbDtosTest {
         assertThat(movie.credits().crew().get(0).job()).isEqualTo("Director");
         assertThat(movie.images().backdrops().get(0).language()).isEqualTo("ru");
         assertThat(movie.videos().results().get(0).key()).isEqualTo("zSWdZVtXT7E");
+        assertThat(movie.releaseDates().results().get(0).countryCode()).isEqualTo("RU");
+        assertThat(movie.releaseDates().results().get(0).releaseDates().get(0).certification())
+                .isEqualTo("16+");
     }
 
     @Test

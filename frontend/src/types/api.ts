@@ -73,6 +73,7 @@ export interface MovieDetails {
   posterUrl: string | null;
   trailerYoutubeId: string | null;
   rating: number | null;
+  ageRating: string | null;
   director: string | null;
   collectionId: number | null;
   collectionName: string | null;

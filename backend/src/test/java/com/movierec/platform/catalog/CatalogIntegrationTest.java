@@ -152,6 +152,7 @@ class CatalogIntegrationTest extends AbstractPostgresIntegrationTest {
                 .andExpect(jsonPath("$.title").value("Интерстеллар"))
                 .andExpect(jsonPath("$.originalTitle").value("Interstellar"))
                 .andExpect(jsonPath("$.releaseYear").value(2014))
+                .andExpect(jsonPath("$.ageRating").value("12+"))
                 .andExpect(jsonPath("$.trailerYoutubeId").value("zSWdZVtXT7E"))
                 .andExpect(jsonPath("$.director").value("Кристофер Нолан"))
                 .andExpect(jsonPath("$.genres", org.hamcrest.Matchers.hasItem("фантастика")))

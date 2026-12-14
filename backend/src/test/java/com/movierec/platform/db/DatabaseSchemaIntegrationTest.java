@@ -23,12 +23,12 @@ class DatabaseSchemaIntegrationTest extends AbstractPostgresIntegrationTest {
     private JdbcTemplate jdbcTemplate;
 
     @Test
-    @DisplayName("All four Flyway migrations are applied")
+    @DisplayName("All five Flyway migrations are applied")
     void flywayMigrationsAreApplied() {
         Integer applied = jdbcTemplate.queryForObject(
                 "SELECT count(*) FROM flyway_schema_history WHERE success = true", Integer.class);
 
-        assertThat(applied).isEqualTo(4);
+        assertThat(applied).isEqualTo(5);
     }
 
     @Test

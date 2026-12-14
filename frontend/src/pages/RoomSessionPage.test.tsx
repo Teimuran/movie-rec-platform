@@ -24,6 +24,7 @@ const matchedMovie: MovieDetails = {
   posterUrl: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
   trailerYoutubeId: 'zSWdZVtXT7E',
   rating: 8.6,
+  ageRating: '12+',
   director: 'Кристофер Нолан',
   collectionId: null,
   collectionName: null,

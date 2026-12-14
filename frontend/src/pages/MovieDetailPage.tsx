@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, CalendarDays, Film, Star, Users } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Film, ShieldAlert, Star, Users } from 'lucide-react';
 import { ApiRequestError } from '../api/client';
 import { catalogApi } from '../api/catalog';
 import { trackingApi } from '../api/tracking';
@@ -183,14 +183,27 @@ export default function MovieDetailPage() {
                   {formatRating(movie.rating)}
                   <span className="text-xs font-normal text-amber-100/60">/ 10</span>
                 </span>
+                {movie.ageRating && (
+                  <span
+                    className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-3 py-2 text-sm font-semibold text-cinema-muted"
+                    title="Возрастной рейтинг"
+                  >
+                    <ShieldAlert className="h-4 w-4" />
+                    {movie.ageRating}
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-2 text-sm text-cinema-muted">
                   <CalendarDays className="h-4 w-4" />
                   {movie.releaseYear ?? 'Год не указан'}
                 </span>
-                <span className="inline-flex items-center gap-2 text-sm text-cinema-muted">
+                <a
+                  href="#cast"
+                  className="inline-flex items-center gap-2 text-sm text-cinema-muted transition hover:text-white"
+                  aria-label={`Перейти к списку актёров: ${movie.topCast.length} в главных ролях`}
+                >
                   <Users className="h-4 w-4" />
                   {movie.topCast.length} в главных ролях
-                </span>
+                </a>
               </div>
 
               {movie.overview && (
@@ -248,7 +261,9 @@ export default function MovieDetailPage() {
           </section>
         ) : null}
 
-        <CreditsSection credits={credits} topCast={movie.topCast} />
+        <div id="cast" className="scroll-mt-24">
+          <CreditsSection credits={credits} topCast={movie.topCast} />
+        </div>
 
         <ReviewsSection movieId={movie.id} isAuthenticated={isAuthenticated} />
       </div>

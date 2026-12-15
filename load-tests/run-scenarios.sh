@@ -11,7 +11,7 @@ set -u
 SCENARIO_SELECT="${1:-all}"
 VUS="${VUS:-30}"
 DURATION="${DURATION:-2m}"
-THINK_TIME="${THINK_TIME:-1}"
+THINK_TIME="${THINK_TIME:-5}"
 BASE_URL="${BASE_URL:-http://localhost:8080}"
 K6_SUMMARY_DIR="${K6_SUMMARY_DIR:-load-tests/results}"
 SCENARIO_DIR="$(cd "$(dirname "$0")" && pwd)/scenarios"

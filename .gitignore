@@ -76,3 +76,10 @@ failsafe-reports/
 docker-compose.override.yml
 postgres-data/
 pgdata/
+
+# ---------------------------------------------------------------------------
+# k6 load-test output
+# ---------------------------------------------------------------------------
+load-tests/results/
+__pycache__/
+*.pyc

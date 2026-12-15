@@ -13,6 +13,7 @@ handleSummary) and evaluates every requirement declared in
 import argparse
 import json
 import os
+import re
 import sys
 
 REQ = {
@@ -91,6 +92,37 @@ def fmt_ms(value):
     return f"{value:.1f} мс"
 
 
+def load_breakpoint_levels(directory):
+    """Reads results/breakpoint-<VUS>.json files, sorted by ascending VU.
+
+    The breakpoint (ramp-to-failure) run is informational: it climbs the load
+    until the service degrades, so its rows are always reported as INFO and never
+    affect the overall PASS/FAIL verdict.
+    """
+    levels = []
+    try:
+        names = os.listdir(directory)
+    except OSError:
+        return levels
+    for name in names:
+        match = re.match(r"breakpoint-(\d+)\.json$", name)
+        if not match:
+            continue
+        vu = int(match.group(1))
+        data = load_report(directory, f"breakpoint-{vu}")
+        if data is None:
+            continue
+        levels.append({
+            "vu": vu,
+            "p95": metric_value(data, "http_read_duration", "p(95)"),
+            "p99": metric_value(data, "http_read_duration", "p(99)"),
+            "err": metric_value(data, "http_error_rate", "rate"),
+            "rps": metric_value(data, "http_reqs", "rate"),
+        })
+    levels.sort(key=lambda item: item["vu"])
+    return levels
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dir", default=os.environ.get("K6_SUMMARY_DIR", "load-tests/results"))
@@ -155,6 +187,25 @@ def main():
             "INFO",
         ))
 
+    # Breakpoint (ramp-to-failure) rows — informational only, never a gate.
+    breakpoint_levels = load_breakpoint_levels(args.dir)
+    knee = None
+    for level in breakpoint_levels:
+        breached = (
+            (level["p95"] is not None and level["p95"] >= REQ["readP95Ms"])
+            or (level["err"] is not None and level["err"] >= REQ["maxErrorRate"])
+        )
+        if breached and knee is None:
+            knee = level
+        level_rps = f"{level['rps']:.1f} req/s" if level["rps"] is not None else "н/д"
+        level_err = f"{level['err'] * 100:.2f}%" if level["err"] is not None else "н/д"
+        rows.append((
+            f"Точка отказа — нагрузка {level['vu']} VU",
+            f"p95 < {REQ['readP95Ms']} мс и ошибки < {REQ['maxErrorRate'] * 100:.1f}%",
+            f"p95={fmt_ms(level['p95'])}, p99={fmt_ms(level['p99'])}, ошибки={level_err}, {level_rps}",
+            "INFO",
+        ))
+
     out = sys.stdout
     print("## Нагрузочное тестирование бэкенда (k6)", file=out)
     print("", file=out)
@@ -182,6 +233,22 @@ def main():
         print(f"| {metric} | {requirement} | {fact} | {badge} |", file=out)
 
     print("", file=out)
+    if breakpoint_levels:
+        if knee is not None:
+            knee_rps = f"{knee['rps']:.1f} req/s" if knee["rps"] is not None else "н/д"
+            print(
+                f"**Точка отказа:** ~{knee['vu']} VU ({knee_rps}) — на этом уровне "
+                f"p95 пересёк {REQ['readP95Ms']} мс или появились ошибки; выше нагрузка "
+                "приводит к деградации сервиса.",
+                file=out,
+            )
+        else:
+            print(
+                f"**Точка отказа:** не достигнута в проверенном диапазоне до "
+                f"{breakpoint_levels[-1]['vu']} VU — сервис удерживает НФТ на всём профиле.",
+                file=out,
+            )
+        print("", file=out)
     scenarios_joined = ", ".join(present)
     verdict = "PASS" if overall_ok else "FAIL"
     print(f"Сценариев выполнено: {len(present)} ({scenarios_joined}).", file=out)

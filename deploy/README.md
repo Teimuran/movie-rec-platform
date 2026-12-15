@@ -2,13 +2,29 @@
 
 Конфигурация сетевого хостинга платформы подбора фильмов.
 
-## Планируемая структура
+## Структура
 
 ```
 deploy/
-  nginx/
-    nginx.conf        # обратный прокси, раздача SPA, gzip/brotli, rate limiting
-  backend.Dockerfile  # образ Spring Boot (multi-stage Maven build)
+  nginx/nginx.conf          # обратный прокси, раздача SPA, gzip, прокси /api/*
+  backend.Dockerfile        # образ Spring Boot (multi-stage Maven build)
+  frontend.Dockerfile       # сборка SPA + Nginx
+  backend-tests.Dockerfile  # изолированный прогон backend-тестов (Testcontainers + JaCoCo)
+  frontend-tests.Dockerfile # изолированный прогон frontend-тестов (Vitest + V8)
+```
+
+## Развёртывание одной командой
+
+```bash
+cp .env.example .env      # задайте JWT_SECRET, при необходимости TMDB/KP ключи
+docker compose up -d      # postgres + backend + frontend
+```
+
+Изолированный прогон тестов (профиль `test`, одноразовые контейнеры):
+
+```bash
+docker compose --profile test run --rm backend-tests    # Maven + Testcontainers + JaCoCo
+docker compose --profile test run --rm frontend-tests   # Vitest + покрытие
 ```
 
 ## Топология

@@ -21,6 +21,7 @@
         <java.version>21</java.version>
         <jjwt.version>0.12.7</jjwt.version>
         <resilience4j.version>2.4.0</resilience4j.version>
+        <jacoco.version>0.8.12</jacoco.version>
     </properties>
 
     <dependencies>
@@ -172,6 +173,30 @@
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
+            </plugin>
+            <!-- Code coverage: instruments the JVM during tests and writes an HTML/CSV/XML
+                 report to target/site/jacoco. Bound to the `test` phase so a plain
+                 `mvn test` (and the CI job) always produces the coverage report used to
+                 demonstrate and explain the coverage percentage. -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

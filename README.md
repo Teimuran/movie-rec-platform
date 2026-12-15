@@ -525,6 +525,10 @@ npm run build            # tsc --noEmit + production Vite build
   В CI строка покрытия попадает в Summary job'а «Frontend», отчёт — в артефакт
   `frontend-coverage`.
 
+Актуальные значения (CI, последний успешный прогон): **Backend** — instruction
+71.5% (7233/10110), line 71.0% (1462/2059), branch 47.0% (358/762); **Frontend** —
+statements/lines 34.91%, branches 54.29%, functions 36%.
+
 Почему показатели именно такие:
 
 - **По бэкенду основной вклад дают интеграционные тесты.** Контроллеры, сервисы,
@@ -545,8 +549,9 @@ npm run build            # tsc --noEmit + production Vite build
   `UserListsPage`, `PersonPage`, `GenreOnboardingModal`) покрыты слабо — их
   корректность проверяется на уровне бэкенда и вручную.
 
-Конкретные значения из последнего прогона видны в Summary CI-джобов; локально без
-Docker покрывается только юнит-часть бэкенда.
+Значения выше сняты с CI, где интеграционные тесты идут на реальном PostgreSQL.
+Локально без Docker бэкенд покрывается только юнит-частью (~31% instruction),
+поэтому в отчёт берутся CI-числа.
 
 ### Изолированный запуск тестов через docker-compose
 

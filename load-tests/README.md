@@ -26,6 +26,7 @@
 | `scenarios/auth.js` | Регистрация + логин (JWT access/refresh), уникальный email на итерацию | ошибки < 0.5% |
 | `scenarios/ratings.js` | Оценки/списки (`POST/GET /users/me/lists`), жанры онбординга, рецензии (`POST/GET /movies/{id}/reviews`) | чтение p95 < 150 мс, ошибки < 0.5% |
 | `scenarios/recommendations.js` | Персональные рекомендации `GET /movies/recommendations` (JWT) | чтение p95 < 150 мс, ошибки < 0.5% |
+| `scenarios/breakpoint.js` | Поиск точки отказа: тот же профиль чтения при возрастающей нагрузке (20→160 VU) | без порогов (информационный прогон) |
 
 Все пять сценариев работают **полностью офлайн, без ключей TMDB/Кинопоиск**: бэкенд
 сидирует локальный каталог (`CATALOG_SEED_ENABLED=true`, 30 фильмов и 30 персон из
@@ -42,9 +43,10 @@ load-tests/
 │   ├── data.js               # id фильмов/персон/подборок и поисковые запросы из сид-каталога
 │   ├── auth.js               # регистрация/логин и пул JWT-пользователей на VU
 │   └── summary.js            # handleSummary: JSON + текст отчёта
-├── scenarios/                # 5 сценариев (см. таблицу выше)
-├── run-scenarios.sh          # последовательный прогон всех сценариев
-├── aggregate-results.py      # сборка таблицы «Метрика / Требование / Факт / Статус»
+├── scenarios/                # 5 пороговых сценариев + breakpoint.js (см. таблицу выше)
+├── run-scenarios.sh          # последовательный прогон пороговых сценариев
+├── run-breakpoint.sh         # прогон с возрастающей нагрузкой (поиск точки отказа)
+├── aggregate-results.py      # сборка таблицы «Метрика / Требование / Факт / Статус» + точка отказа
 └── results/                  # вывод (не коммитится)
 ```
 
@@ -68,11 +70,30 @@ load-tests/
 | recommendations | ×0.5 |
 | auth | ×0.3 |
 
+## Поиск точки отказа (breakpoint)
+
+Пороговые сценарии доказывают устойчивость на выбранной нагрузке, но не
+показывают, **где** сервис начинает сбоить. Это закрывает `breakpoint.js`:
+`run-breakpoint.sh` запускает тот же профиль чтения на возрастающих уровнях VU
+(по умолчанию `20,40,80,120,160`, по 30 секунд) и складывает отчёты в
+`results/breakpoint-<VUS>.json`. `aggregate-results.py` находит первый уровень, на
+котором p95 превышает лимит чтения (`< 150 мс`) или появляется доля ошибок
+`>= 0.5%`, и выводит его строкой:
+
+```
+**Точка отказа:** ~80 VU (150.0 req/s) — на этом уровне p95 пересёк 150 мс ...
+```
+
+Прогон **информационный**: у `breakpoint.js` намеренно нет порогов, поэтому он
+не влияет на `OVERALL: PASS/FAIL` (вердикт считается только по пороговым
+сценариям) и не может уронить пайплайн. Настраивается переменными
+`BREAKPOINT_VUS`, `BREAKPOINT_DURATION`, `BREAKPOINT_THINK_TIME`.
+
 ## Запуск в GitHub Actions
 
 Workflow [`.github/workflows/load-test.yml`](../.github/workflows/load-test.yml) —
-**только ручной** (`workflow_dispatch`) с параметрами `vus`, `duration`, `think_time`
-(и опционально `scenarios`). Он поднимает
+**только ручной** (`workflow_dispatch`) с параметрами `vus`, `duration`, `think_time`,
+`scenarios` и `breakpoint` (`breakpoint_vus`, `breakpoint_duration`). Он поднимает
 PostgreSQL (через корневой `docker-compose.yml`), собирает и запускает backend,
 дожидается готовности `/actuator/health`, прогоняет k6, публикует таблицу
 «Метрика / Требование / Факт / Статус» в Summary и сохраняет полный отчёт в Artifacts.
@@ -97,6 +118,7 @@ cd backend && CATALOG_SEED_ENABLED=true mvn spring-boot:run
 # 3) k6
 cd ..
 VUS=30 DURATION=2m load-tests/run-scenarios.sh
+load-tests/run-breakpoint.sh
 python3 load-tests/aggregate-results.py
 ```
 

@@ -10,8 +10,11 @@
 ```
 backend/    Spring Boot 3 / Java 21, REST API (Maven)
 frontend/   React 18 + TypeScript + Vite + Tailwind CSS SPA
-deploy/     Конфигурация Docker/Nginx для сетевого развёртывания
-docker-compose.yml   PostgreSQL 16 в сети movie-net
+load-tests/ k6-сценарии, breakpoint-прогон и агрегатор отчётов (пороги из НФТ)
+deploy/     Dockerfile'ы (backend, frontend, тест-раннеры) и nginx.conf
+docker-compose.yml   Полный стек (PostgreSQL 16 + backend + frontend) в сети movie-net
+Выработка требований.md   User Stories/JTBD, Capacity Planning, отказоустойчивость, НФТ
+Архитектура.md            Capacity Planning, C4, контракты API, ER, стратегия масштабирования
 .env.example         Шаблон переменных окружения
 ```
 
@@ -65,6 +68,25 @@ POSTGRES_PORT=5433 docker compose up -d postgres
 cd backend
 SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5433/movie_rec mvn spring-boot:run
 ```
+
+## Развёртывание одной командой (Docker Compose)
+
+На чистой машине с установленными `docker`, `docker compose` и `bash` весь стек
+поднимается одной командой:
+
+```bash
+cp .env.example .env      # при необходимости задайте JWT_SECRET и ключи API
+docker compose up -d
+```
+
+- `postgres` — PostgreSQL 16; миграции Flyway накатывает бэкенд при старте;
+- `backend` — Spring Boot (`deploy/backend.Dockerfile`), стартует после того, как
+  БД станет healthy;
+- `frontend` — Nginx с собранным SPA (`deploy/frontend.Dockerfile`,
+  `deploy/nginx/nginx.conf`), проксирует `/api/*` на `backend:8080`.
+
+Приложение доступно на `http://localhost:${FRONTEND_PORT:-80}`. Изолированный
+прогон тестов — через профиль `test` (см. раздел «Тесты»).
 
 ## Переменные окружения
 
@@ -467,24 +489,120 @@ curl -X POST http://localhost:8080/api/v1/rooms/K7B2/vote \
 
 ## Тесты
 
+Backend (нужен запущенный Docker — интеграционные тесты поднимают
+`postgres:16-alpine` через Testcontainers):
+
 ```bash
 cd backend
-mvn test
+mvn test                 # юнит- + интеграционные тесты, отчёт JaCoCo
+./coverage-summary.sh    # сводка покрытия из target/site/jacoco/jacoco.csv
 ```
-
-Набор включает модульные тесты (JWT, сервис аутентификации, квоты, клиенты,
-рекомендации, колоды) и интеграционные тесты на реальном
-`postgres:16-alpine` через Testcontainers: миграции Flyway, русский GIN FTS,
-секционирование, все эндпоинты каталога, трекинг, комнаты и деградированный
-режим. Для интеграционных тестов Docker должен быть запущен.
 
 Фронтенд:
 
 ```bash
 cd frontend
-npm test
-npm run build
+npm test                 # Vitest + Testing Library
+npm run coverage         # то же + отчёт покрытия (V8) в frontend/coverage
+npm run build            # tsc --noEmit + production Vite build
 ```
+
+Набор включает модульные тесты (JWT, сервис аутентификации, квоты, клиенты,
+рекомендации, колоды, фильтр логирования времени запросов) и интеграционные
+тесты на реальном `postgres:16-alpine` через Testcontainers: миграции Flyway,
+русский GIN FTS, секционирование, все эндпоинты каталога, трекинг, комнаты и
+деградированный режим.
+
+### Покрытие тестами
+
+Покрытие измеряется и выводится в CI на каждом push:
+
+- **Backend — JaCoCo** (`jacoco-maven-plugin`, отчёт `backend/target/site/jacoco`).
+  После `mvn test` суммарные метрики печатает `./coverage-summary.sh`. В CI строка
+  покрытия попадает в Summary job'а «Backend», а HTML/CSV/XML-отчёт — в артефакт
+  `backend-jacoco-report`.
+- **Frontend — Vitest + V8** (`@vitest/coverage-v8`, отчёт `frontend/coverage`).
+  В CI строка покрытия попадает в Summary job'а «Frontend», отчёт — в артефакт
+  `frontend-coverage`.
+
+Почему показатели именно такие:
+
+- **По бэкенду основной вклад дают интеграционные тесты.** Контроллеры, сервисы,
+  репозитории, безопасность и миграции проверяются сквозными тестами на реальном
+  PostgreSQL, поэтому их покрытие растёт именно от `*IntegrationTest`. Юнит-тесты
+  закрывают «дорогую» и ветвящуюся логику (JWT, BCrypt, дневные квоты, скоринг
+  рекомендаций, Least Misery, фильтр времени запроса), где БД не нужна.
+- **Часть кода не покрывается намеренно.** DTO/records, `*Properties` и
+  конфигурационные классы (Resilience4j, Caffeine) — это объявления без ветвлений;
+  исключать их из знаменателя JaCoCo не стали, поэтому они «разбавляют» процент.
+  Ветви обработки ошибок внешних API (HTTP 429/5xx, таймауты) в офлайн-режиме CI
+  не воспроизводятся и остаются непокрытыми — это осознанный компромисс, а не
+  пропущенные тесты.
+- **Фронтенд покрыт точечно.** Vitest проверяет то, что ценно и легко проверяется
+  в изоляции: клиент API, построение ссылок TMDB, встраивание YouTube, карточку
+  фильма, страницы логина/фильма/комнаты и баннер деградации. Тяжёлые
+  полностраничные компоненты с сетевыми эффектами (`HomePage`, `RoomsHubPage`,
+  `UserListsPage`, `PersonPage`, `GenreOnboardingModal`) покрыты слабо — их
+  корректность проверяется на уровне бэкенда и вручную.
+
+Конкретные значения из последнего прогона видны в Summary CI-джобов; локально без
+Docker покрывается только юнит-часть бэкенда.
+
+### Изолированный запуск тестов через docker-compose
+
+Требование ТЗ «изолированный запуск Unit- и интеграционных тестов с выводом
+отчёта о прохождении» закрывает профиль `test`:
+
+```bash
+docker compose --profile test run --rm frontend-tests   # Vitest + покрытие
+docker compose --profile test run --rm backend-tests     # Maven + Testcontainers + JaCoCo
+```
+
+Каждый раннер — одноразовый контейнер (`deploy/backend-tests.Dockerfile`,
+`deploy/frontend-tests.Dockerfile`). `backend-tests` использует сокет Docker
+хоста, поэтому Testcontainers поднимает свежий PostgreSQL 16 на каждый прогон —
+тесты не делят состояние с dev-БД. Обе команды возвращают код выхода тестов,
+а отчёт о прохождении печатается в STDOUT. Эти же команды выполняет job
+`compose-tests` в CI.
+
+## Логирование
+
+Бэкенд пишет структурированный лог в STDOUT. `RequestTimingFilter` логирует время
+выполнения каждого HTTP-запроса одной строкой:
+
+```
+http_request method=GET path=/api/v1/movies/top status=200 duration_ms=7
+```
+
+Это позволяет валидировать нефункциональные требования (latency) прямо в рантайме
+и сопоставлять лог с прогонами k6.
+
+## Нагрузочное тестирование (k6)
+
+Сценарии в `load-tests/` проверяют НФТ из «Выработка требований.md» §4. Пороги
+заданы строго по спецификации: чтение из кэша/БД p95 < 150 мс, поиск p95 < 800 мс,
+доля ошибок < 0.5% (SLA 99.5%).
+
+- **Пороговые сценарии** (`catalog`, `search`, `recommendations`, `auth`,
+  `ratings`) — фиксированное число VU; результат — таблица
+  «Метрика / Требование / Факт / Статус».
+- **Поиск точки отказа** (`breakpoint`) — прогон с возрастающей нагрузкой
+  (по умолчанию 20 → 40 → 80 → 120 → 160 VU). Агрегатор находит первый уровень,
+  на котором p95 превышает лимит или появляются ошибки, и выводит его строкой
+  «Точка отказа: ~N VU / M req/s». Прогон информационный и не является гейтом.
+
+Локально:
+
+```bash
+docker compose up -d postgres
+cd backend && CATALOG_SEED_ENABLED=true mvn spring-boot:run   # отдельный терминал
+VUS=30 DURATION=2m load-tests/run-scenarios.sh
+load-tests/run-breakpoint.sh
+python3 load-tests/aggregate-results.py
+```
+
+В CI — ручной workflow `.github/workflows/load-test.yml` (`workflow_dispatch`).
+Подробности — в `load-tests/README.md`.
 
 ## Архитектура Zero-Proxy Media
 

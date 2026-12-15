@@ -41,6 +41,26 @@ on:
         required: true
         default: 'all'
         type: string
+      breakpoint:
+        description: >-
+          Also run the ramp-to-failure (breakpoint) probe to locate the point of
+          failure. Informational only — it never fails the job.
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+      breakpoint_vus:
+        description: 'Ascending VU levels for the breakpoint probe (comma-separated).'
+        required: true
+        default: '20,40,80,120,160'
+        type: string
+      breakpoint_duration:
+        description: 'Duration of each breakpoint level (k6 format: 30s, 1m).'
+        required: true
+        default: '30s'
+        type: string
 
 permissions:
   contents: read
@@ -151,6 +171,13 @@ jobs:
 
       - name: Run k6 scenarios
         run: bash load-tests/run-scenarios.sh "${{ inputs.scenarios }}"
+
+      - name: Run k6 breakpoint probe (ramp-to-failure, informational)
+        if: ${{ inputs.breakpoint == 'true' }}
+        env:
+          BREAKPOINT_VUS: ${{ inputs.breakpoint_vus }}
+          BREAKPOINT_DURATION: ${{ inputs.breakpoint_duration }}
+        run: bash load-tests/run-breakpoint.sh
 
       - name: Build report table (Метрика / Требование / Факт / Статус)
         if: always()

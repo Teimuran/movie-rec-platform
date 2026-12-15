@@ -42,9 +42,11 @@ export const BASE_URL = envStr('BASE_URL', 'http://localhost:8080');
 export const VUS = Math.round(envNum('VUS', 30));
 export const DURATION = envStr('DURATION', '2m');
 
-// Pause between iterations, in seconds. Simulates human think time and keeps the
-// closed-model RPS near the documented peak / burst band instead of hammering.
-export const THINK_TIME = envNum('THINK_TIME', 1);
+// Pause between iterations, in seconds. Simulates human think time between full
+// browse / action cycles and keeps the closed-model RPS inside the documented
+// burst band (~40-50 req/s, Выработка требований.md §2). Without it, 30 VUs
+// hammering a Caffeine-cached catalog produce ~200 req/s — 4x above the burst.
+export const THINK_TIME = envNum('THINK_TIME', 5);
 
 // Closed-model executor options. `factor` scales the global VU budget for a
 // scenario: write-heavy scenarios (BCrypt cost 12 registration) run with fewer
@@ -55,6 +57,9 @@ export function vuOptions(factor = 1) {
     duration: DURATION,
     // Provisioning load-test users in setup() needs a little headroom.
     setupTimeout: '3m',
+    // k6's default summary only computes p(90)/p(95); request p(99) too so the
+    // CI report table can display it.
+    summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)', 'p(99)'],
   };
 }
 

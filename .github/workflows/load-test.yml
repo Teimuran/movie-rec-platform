@@ -28,6 +28,14 @@ on:
         required: true
         default: '2m'
         type: string
+      think_time:
+        description: >-
+          Seconds paused between iterations. Default 5 keeps the heaviest
+          scenario in the documented burst band (~40-50 req/s). Lower it (e.g. 1)
+          to push a stronger, above-spec burst.
+        required: true
+        default: '5'
+        type: string
       scenarios:
         description: 'Comma-separated scenarios or "all" (catalog,search,recommendations,auth,ratings).'
         required: true
@@ -69,6 +77,7 @@ jobs:
       K6_SUMMARY_DIR: load-tests/results
       VUS: ${{ inputs.vus }}
       DURATION: ${{ inputs.duration }}
+      THINK_TIME: ${{ inputs.think_time }}
 
     steps:
       - name: Checkout

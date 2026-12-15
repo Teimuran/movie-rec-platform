@@ -50,6 +50,9 @@ public class CachedMovie {
     @Column(name = "rating", precision = 3, scale = 1)
     private BigDecimal rating;
 
+    @Column(name = "age_rating", length = 10)
+    private String ageRating;
+
     @Column(name = "poster_path", length = 500)
     private String posterPath;
 

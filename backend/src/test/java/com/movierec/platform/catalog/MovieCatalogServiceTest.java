@@ -125,6 +125,7 @@ class MovieCatalogServiceTest {
 
         assertThat(details.id()).isEqualTo(157336L);
         assertThat(details.title()).isEqualTo("Интерстеллар");
+        assertThat(details.ageRating()).isEqualTo("16+");
         verify(movieRepository).save(any(CachedMovie.class));
         verify(creditRepository).save(any(MovieCredit.class));
     }
@@ -145,6 +146,7 @@ class MovieCatalogServiceTest {
                 .originalTitle("Original")
                 .releaseYear((short) 2010)
                 .rating(rating)
+                .ageRating("16+")
                 .posterPath("/poster.jpg")
                 .build();
     }

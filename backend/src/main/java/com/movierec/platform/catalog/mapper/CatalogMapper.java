@@ -45,6 +45,7 @@ public class CatalogMapper {
                 mediaUrlBuilder.poster(movie.getPosterPath()),
                 movie.getTrailerYoutubeId(),
                 movie.getRating(),
+                movie.getAgeRating(),
                 movie.getDirector(),
                 movie.getCollectionId(),
                 movie.getCollectionName(),

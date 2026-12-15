@@ -16,6 +16,7 @@ public record SeedMovie(
         String overview,
         Short releaseYear,
         BigDecimal rating,
+        String ageRating,
         String posterPath,
         Long collectionId,
         String collectionName,

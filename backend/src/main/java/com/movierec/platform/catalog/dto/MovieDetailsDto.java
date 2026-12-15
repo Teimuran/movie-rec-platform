@@ -18,6 +18,7 @@ public record MovieDetailsDto(
         String posterUrl,
         String trailerYoutubeId,
         BigDecimal rating,
+        String ageRating,
         String director,
         Long collectionId,
         String collectionName,

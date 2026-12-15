@@ -92,7 +92,7 @@ public class TmdbClient {
         requireConfigured();
         try {
             TmdbDtos.Movie movie = get("/movie/" + id, TmdbDtos.Movie.class, Map.of(
-                    "append_to_response", "credits,images,videos"));
+                    "append_to_response", "credits,images,videos,release_dates"));
             return movie == null ? Optional.empty() : Optional.of(toBundle(movie));
         } catch (RestClientResponseException ex) {
             if (isNotFound(ex)) {
@@ -191,6 +191,7 @@ public class TmdbClient {
                 .overview(movie.overview())
                 .releaseYear(parseYear(movie.releaseDate()))
                 .rating(movie.voteAverage())
+                .ageRating(ageRating(movie.releaseDates()))
                 .posterPath(movie.posterPath())
                 .director(director(movie.credits()))
                 .collectionId(collection == null ? null : collection.id())
@@ -340,6 +341,54 @@ public class TmdbClient {
                 .map(TmdbDtos.Video::key)
                 .findFirst()
                 .orElse(null);
+    }
+
+    private String ageRating(TmdbDtos.ReleaseDates releaseDates) {
+        if (releaseDates == null || releaseDates.results() == null) {
+            return null;
+        }
+        return certificationFor(releaseDates, "RU")
+                .or(() -> certificationFor(releaseDates, "US"))
+                .orElseGet(() -> releaseDates.results().stream()
+                        .map(this::preferredCertification)
+                        .filter(certification -> certification != null)
+                        .findFirst()
+                        .orElse(null));
+    }
+
+    private Optional<String> certificationFor(TmdbDtos.ReleaseDates releaseDates, String country) {
+        return releaseDates.results().stream()
+                .filter(entry -> country.equalsIgnoreCase(entry.countryCode()))
+                .map(this::preferredCertification)
+                .filter(certification -> certification != null)
+                .findFirst();
+    }
+
+    private String preferredCertification(TmdbDtos.CountryReleaseDates entry) {
+        if (entry == null || entry.releaseDates() == null) {
+            return null;
+        }
+        return entry.releaseDates().stream()
+                .filter(date -> date.certification() != null && !date.certification().isBlank())
+                .sorted(Comparator.comparingInt(date -> certificationTypeRank(date.type())))
+                .map(date -> date.certification().trim())
+                .findFirst()
+                .orElse(null);
+    }
+
+    private int certificationTypeRank(Integer type) {
+        if (type == null) {
+            return 9;
+        }
+        return switch (type) {
+            case 3 -> 0; // Theatrical
+            case 2 -> 1; // Theatrical (limited)
+            case 4 -> 2; // Digital
+            case 5 -> 3; // Physical
+            case 1 -> 4; // Premiere
+            case 6 -> 5; // TV
+            default -> 9;
+        };
     }
 
     private int languageRank(String language) {

@@ -87,6 +87,24 @@ public final class TmdbDtos {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+    public record ReleaseDate(String certification, Integer type) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+    public record CountryReleaseDates(
+            @com.fasterxml.jackson.annotation.JsonProperty("iso_3166_1") String countryCode,
+            List<ReleaseDate> releaseDates
+    ) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
+    public record ReleaseDates(List<CountryReleaseDates> results) {
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
     public record Movie(
             Long id,
             String title,
@@ -100,7 +118,8 @@ public final class TmdbDtos {
             CollectionRef belongsToCollection,
             Credits credits,
             Images images,
-            Videos videos
+            Videos videos,
+            ReleaseDates releaseDates
     ) {
     }
 
